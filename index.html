@@ -4,1158 +4,1343 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Auditoría Operativa — Enva Tours & Fotografía | Lighthouse</title>
-  
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/beamazingcolors/Clearboat/main/Logo.png" onerror="this.href='https://beamazingcolors.github.io/Clearboat/Logo.png'">
+
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/beamazingcolors/Clearboat/main/Logo.png">
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/beamazingcolors/Clearboat/main/Logo.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            editorial: {
-              cream: '#FAF9F5',
-              surface: '#FFFFFF',
-              border: 'rgba(18, 24, 32, 0.08)',
-              primary: '#0A1926',
-              accent: '#BD5307',
-              photo: '#4A284D'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
+    :root {
+      --bg-canvas: #FAF9F5;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #11161D;
+      --ink-muted: #666B72;
+      --marine-deep: #0A1926;
+      --border-hairline: rgba(17, 22, 29, 0.09);
+      --accent-boat: #0369A1;
+      --accent-photo: #6B21A8;
+      --accent-pending: #D97706;
+    }
+
     body {
-      background-color: #FAF9F5;
-      color: #121820;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
       font-family: 'Inter', sans-serif;
     }
-    .font-serif-title { font-family: 'Cinzel', serif; }
-    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
-    .hairline-border { border: 1px solid rgba(18, 24, 32, 0.08); }
-    .hairline-b { border-bottom: 1px solid rgba(18, 24, 32, 0.08); }
-    .hairline-t { border-top: 1px solid rgba(18, 24, 32, 0.08); }
-    .touch-press:active { transform: scale(0.975); }
-    
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.985); }
-      to { opacity: 1; transform: scale(1); }
+
+    .font-editorial { font-family: 'Cinzel', serif; }
+    .font-data { font-family: 'JetBrains Mono', monospace; }
+    .b-hairline { border: 1px solid var(--border-hairline); }
+    .b-hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .b-hairline-t { border-top: 1px solid var(--border-hairline); }
+
+    .press-fx { transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease; }
+    .press-fx:active { transform: scale(0.98); }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .animate-editorial { animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .view-enter { animation: revealUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#0A1926] selection:text-white">
 
-  <!-- 1. GATEKEEPER DE ACCESO OFICIAL -->
-  <div id="loginGatekeeper" class="fixed inset-0 z-50 flex items-center justify-center bg-[#FAF9F5] p-4 transition-opacity duration-500">
-    <div class="w-full max-w-md bg-white rounded-3xl hairline-border p-8 md:p-10 shadow-2xl relative animate-editorial">
+  <!-- ACCESO RESTRINGIDO -->
+  <div id="accessLayer" class="fixed inset-0 z-50 flex items-center justify-center bg-[#FAF9F5] p-4 transition-opacity duration-300">
+    <div class="w-full max-w-md bg-white rounded-3xl b-hairline p-8 md:p-10 view-enter">
       <div class="flex flex-col items-center text-center mb-8">
-        <div class="w-16 h-16 rounded-2xl hairline-border p-2 mb-4 bg-neutral-50 flex items-center justify-center">
-          <img src="https://raw.githubusercontent.com/beamazingcolors/Clearboat/main/Logo.png" 
-               alt="Logo" 
+        <div class="w-16 h-16 rounded-2xl b-hairline p-2 mb-4 bg-[#FAF9F5] flex items-center justify-center">
+          <img src="https://raw.githubusercontent.com/beamazingcolors/Clearboat/main/Logo.png"
+               alt="Enva Tours"
                class="max-h-full max-w-full object-contain"
-               onerror="this.src='https://beamazingcolors.github.io/Clearboat/Logo.png'">
+               onerror="this.onerror=null;this.src='https://beamazingcolors.github.io/Clearboat/Logo.png'">
         </div>
-        <h2 class="font-serif-title text-xl font-bold tracking-wider text-[#0A1926] uppercase">Acceso Auditoría</h2>
-        <span class="text-[10px] font-mono-num uppercase tracking-widest text-neutral-400 mt-1">Lighthouse Cancún • Temporada 2026</span>
+        <h1 class="font-editorial text-xl font-bold tracking-wider text-[#0A1926] uppercase">Acceso Auditoría</h1>
+        <span class="text-[10px] font-data uppercase tracking-widest text-neutral-400 mt-1">Lighthouse Cancún / Temporada 2026</span>
       </div>
 
-      <form id="authForm" onsubmit="handleLoginSubmit(event)" class="space-y-5">
+      <form id="loginForm" class="space-y-5">
         <div>
-          <label class="block text-[11px] font-mono-num uppercase tracking-widest text-neutral-500 mb-2">Identificador de Usuario</label>
-          <input type="text" id="userInput" required autocomplete="username"
-                 class="w-full px-4 py-3 rounded-xl bg-neutral-50 hairline-border text-sm focus:outline-none focus:ring-1 focus:ring-[#0A1926] font-mono-num transition">
+          <label for="inputUser" class="block text-[10px] font-data uppercase tracking-widest text-neutral-500 mb-2">Usuario</label>
+          <input id="inputUser" type="text" required autocomplete="username"
+                 class="w-full px-4 py-3 rounded-xl bg-[#FAF9F5] b-hairline text-sm font-data focus:outline-none focus:border-[#0A1926] transition">
         </div>
 
         <div>
-          <label class="block text-[11px] font-mono-num uppercase tracking-widest text-neutral-500 mb-2">Contraseña de Validación</label>
+          <label for="inputPass" class="block text-[10px] font-data uppercase tracking-widest text-neutral-500 mb-2">Contraseña</label>
           <div class="relative">
-            <input type="password" id="passInput" required autocomplete="current-password"
-                   class="w-full px-4 py-3 rounded-xl bg-neutral-50 hairline-border text-sm focus:outline-none focus:ring-1 focus:ring-[#0A1926] font-mono-num transition">
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-3 text-neutral-400 hover:text-neutral-600 text-xs font-mono-num">VER</button>
+            <input id="inputPass" type="password" required autocomplete="current-password"
+                   class="w-full px-4 py-3 pr-14 rounded-xl bg-[#FAF9F5] b-hairline text-sm font-data focus:outline-none focus:border-[#0A1926] transition">
+            <button type="button" id="togglePassBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-data uppercase tracking-wider text-neutral-500 hover:text-black">Ver</button>
           </div>
         </div>
 
-        <div id="loginErrorMsg" class="hidden text-xs text-rose-600 font-mono-num bg-rose-50 p-3 rounded-lg text-center hairline-border border-rose-200">
-          Credenciales inválidas. Verifica usuario y contraseña.
-        </div>
+        <p id="loginFeedback" class="hidden text-xs font-data text-rose-700 bg-neutral-50 b-hairline border-rose-200 rounded-xl p-3 text-center">
+          Credenciales incorrectas. Verifica usuario y contraseña.
+        </p>
 
-        <button type="submit" id="loginBtn" class="w-full py-3.5 rounded-xl bg-[#0A1926] text-white text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition touch-press font-mono-num">
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0A1926] text-white text-xs font-data uppercase tracking-widest hover:opacity-90 press-fx">
           Ingresar al Sistema
         </button>
       </form>
     </div>
   </div>
 
-  <!-- 2. NAVEGACIÓN Y CABECERA -->
-  <header class="w-full hairline-b bg-[#FAF9F5]/90 backdrop-blur-md sticky top-0 z-40 px-6 lg:px-12 py-4">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      
-      <a href="#resumen" onclick="navigateTo('resumen')" class="flex items-center gap-3 cursor-pointer group">
-        <div class="w-10 h-10 rounded-xl hairline-border p-1.5 bg-white flex items-center justify-center transition group-hover:scale-105">
-          <img src="https://raw.githubusercontent.com/beamazingcolors/Clearboat/main/Logo.png" 
-               alt="Logo" class="max-h-full max-w-full object-contain"
-               onerror="this.src='https://beamazingcolors.github.io/Clearboat/Logo.png'">
+  <!-- CABECERA -->
+  <header class="sticky top-0 z-40 w-full b-hairline-b bg-[#FAF9F5]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10 py-4 flex items-center justify-between">
+      <a href="#resumen" data-nav="resumen" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl b-hairline p-1.5 bg-white flex items-center justify-center transition group-hover:border-[#0A1926]">
+          <img src="https://raw.githubusercontent.com/beamazingcolors/Clearboat/main/Logo.png"
+               alt="Enva Tours"
+               class="max-h-full max-w-full object-contain"
+               onerror="this.onerror=null;this.src='https://beamazingcolors.github.io/Clearboat/Logo.png'">
         </div>
         <div>
-          <span class="font-serif-title text-base font-bold tracking-wider text-[#0A1926] uppercase block">Enva Tours</span>
-          <span class="text-[9px] font-mono-num uppercase tracking-widest text-neutral-400">Auditoría Náutica & Fotográfica</span>
+          <span class="font-editorial text-base font-bold tracking-wider text-[#0A1926] uppercase block leading-tight">Enva Tours</span>
+          <span class="text-[9px] font-data uppercase tracking-widest text-neutral-400">Auditoría Náutica & Fotográfica</span>
         </div>
       </a>
 
-      <!-- Navegación Escritorio -->
-      <nav class="hidden md:flex items-center gap-2">
-        <div class="flex rounded-xl hairline-border bg-white p-1 text-xs font-mono-num">
-          <a href="#resumen" onclick="navigateTo('resumen')" id="desktop-nav-resumen" class="px-4 py-1.5 rounded-lg bg-[#0A1926] text-white transition">01 Resumen</a>
-          <a href="#cupones" onclick="navigateTo('cupones')" id="desktop-nav-cupones" class="px-4 py-1.5 rounded-lg text-neutral-500 hover:text-black transition">02 Cupones</a>
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-2.5">
+        <div class="flex rounded-xl b-hairline bg-white p-1 text-xs font-data">
+          <a href="#resumen" data-nav="resumen" id="navDesktopResumen" class="px-4 py-1.5 rounded-lg bg-[#0A1926] text-white transition">01 Resumen</a>
+          <a href="#cupones" data-nav="cupones" id="navDesktopCupones" class="px-4 py-1.5 rounded-lg text-neutral-500 hover:text-black transition">02 Cupones</a>
         </div>
 
-        <button onclick="handleLogout()" class="px-3 py-1.5 rounded-xl hairline-border bg-white text-xs font-mono-num text-neutral-600 hover:text-black ml-2 transition">
-          Salir
+        <button type="button" id="logoutDesktopBtn" class="px-3.5 py-2 rounded-xl b-hairline bg-white text-[11px] font-data uppercase tracking-wider text-neutral-600 hover:text-black hover:border-neutral-400 transition press-fx flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/>
+          </svg>
+          <span>Salir</span>
         </button>
       </nav>
 
-      <!-- Botón Móvil -->
-      <div class="flex items-center gap-2 md:hidden">
-        <button id="mobileMenuBtn" onclick="toggleMobileMenu(event)" class="p-2 rounded-xl hairline-border bg-white text-[#0A1926]">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-
+      <!-- Trigger Móvil -->
+      <button type="button" id="mobileMenuTrigger" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl b-hairline bg-white text-[#0A1926] press-fx">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <!-- Menú Desplegable Móvil -->
-  <div id="mobileDrawer" class="hidden md:hidden fixed inset-x-4 top-20 z-40 bg-white rounded-2xl hairline-border p-5 shadow-2xl space-y-4 animate-editorial">
-    <div class="flex justify-between items-center hairline-b pb-3">
-      <span class="text-[10px] font-mono-num uppercase tracking-widest text-neutral-400">Navegación Móvil</span>
-      <button onclick="closeMobileMenu()" class="text-xs font-mono-num text-neutral-400">Cerrar</button>
+  <!-- MENÚ MÓVIL -->
+  <div id="mobileMenuPanel" class="hidden md:hidden fixed inset-x-4 top-20 z-40 bg-white rounded-2xl b-hairline p-5 shadow-lg space-y-4 view-enter">
+    <div class="flex items-center justify-between b-hairline-b pb-3">
+      <span class="text-[10px] font-data uppercase tracking-widest text-neutral-400">Navegación</span>
+      <button type="button" id="closeMobileMenuBtn" class="text-[11px] font-data uppercase tracking-wider text-neutral-500 hover:text-black">Cerrar</button>
     </div>
     <div class="space-y-2">
-      <a href="#resumen" onclick="navigateTo('resumen')" class="block p-3 rounded-xl bg-neutral-50 font-mono-num text-xs font-medium">01 Resumen Operativo</a>
-      <a href="#cupones" onclick="navigateTo('cupones')" class="block p-3 rounded-xl bg-neutral-50 font-mono-num text-xs font-medium">02 Cupones & Recuadros</a>
+      <a href="#resumen" data-nav="resumen" class="block p-3 rounded-xl bg-[#FAF9F5] b-hairline font-data text-xs text-[#0A1926]">01 Resumen Operativo</a>
+      <a href="#cupones" data-nav="cupones" class="block p-3 rounded-xl bg-[#FAF9F5] b-hairline font-data text-xs text-[#0A1926]">02 Cupones por Servicio</a>
     </div>
-    <div class="hairline-t pt-3 flex justify-between items-center">
-      <span class="text-[11px] font-mono-num text-neutral-500">Sesión: clearboat-admin</span>
-      <button onclick="handleLogout()" class="text-xs font-mono-num text-neutral-800">Cerrar Sesión</button>
+    <div class="b-hairline-t pt-3 flex items-center justify-between">
+      <span class="text-[10px] font-data uppercase tracking-wider text-neutral-400">clearboat-admin</span>
+      <button type="button" id="logoutMobileBtn" class="px-3 py-1.5 rounded-xl b-hairline bg-[#FAF9F5] text-[11px] font-data uppercase tracking-wider text-neutral-700 hover:text-black">
+        Cerrar Sesión
+      </button>
     </div>
   </div>
 
-  <!-- 3. CUERPO PRINCIPAL -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 space-y-10">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-8">
 
-    <!-- SECCIÓN 1: VISTA DE RESUMEN -->
-    <div id="view-resumen" class="space-y-8 animate-editorial">
-      
-      <!-- HERO KPIS: RECUADRO 1 (SALDO PENDIENTE EXACTO) + RECUADROS POR SERVICIO -->
-      <section class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        
-        <!-- RECUADRO 1: SALDO PENDIENTE (TOTAL DEL TOUR MENOS TOTAL DE PAGOS) -->
-        <div class="md:col-span-5 bg-[#0A1926] text-white p-6 rounded-3xl hairline-border flex flex-col justify-between shadow-sm relative overflow-hidden">
-          <div class="flex justify-between items-start mb-4">
+    <!-- VISTA 01: RESUMEN -->
+    <section id="sectionResumen" class="space-y-8 view-enter">
+
+      <!-- BENTO KPIs -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+
+        <!-- RECUADRO 01: SALDO PENDIENTE (SUMA TOTAL DE TODA LA COLUMNA P) -->
+        <article class="md:col-span-5 bg-[#0A1926] text-white p-6 rounded-3xl b-hairline flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-3 mb-5">
             <div>
-              <span class="text-[9px] font-mono-num uppercase tracking-widest text-amber-300 font-semibold block mb-1">Recuadro 01</span>
-              <h2 class="font-serif-title text-base md:text-lg font-bold text-white uppercase">Saldo Pendiente a Liquidar</h2>
+              <span class="text-[9px] font-data uppercase tracking-widest text-amber-300 block mb-1">Recuadro 01</span>
+              <h2 class="font-editorial text-base md:text-lg font-bold uppercase tracking-wide">Saldo Pendiente</h2>
             </div>
-            
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-[10px] font-mono-num uppercase tracking-wider text-neutral-300">
-              <span class="w-2.5 h-[2px] bg-amber-400"></span>
-              <span>Resta de Pagos</span>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 text-[10px] font-data uppercase tracking-wider text-neutral-300">
+              <span id="saldoStatusLine" class="w-2.5 h-[2px] bg-amber-400"></span>
+              <span id="saldoStatusTag">Columna P</span>
             </div>
           </div>
 
-          <div class="my-3">
+          <div class="my-2">
             <div class="flex items-baseline gap-2">
-              <span id="kpiSaldoUSD" class="text-3xl lg:text-4xl font-light font-mono-num text-amber-300">$258.00</span>
-              <span class="text-xs font-mono-num text-neutral-400">USD</span>
+              <span id="outSaldoUSD" class="text-3xl lg:text-4xl font-light font-data text-amber-300">$0.00</span>
+              <span class="text-xs font-data text-neutral-400">USD</span>
             </div>
-            <p id="kpiSaldoMXN" class="text-xs font-mono-num text-neutral-300 mt-1">Equivalente: $4,644.00 MXN (TC: $18.00)</p>
+            <p id="outSaldoMXN" class="text-xs font-data text-neutral-300 mt-1">Equivalente: $0.00 MXN (TC: $18.00)</p>
           </div>
 
-          <div class="hairline-t border-white/10 pt-4 space-y-2 text-xs font-mono-num">
+          <div class="border-t border-white/10 pt-4 mt-4 space-y-2 text-xs font-data">
             <div class="flex justify-between text-neutral-300">
-              <span>Total del Tour (Columna O):</span>
-              <span id="kpiTotalAcumulado" class="font-medium text-white">$1,472.00 USD</span>
+              <span>Tours Generados (Col. P +)</span>
+              <span id="outTotalTour" class="text-white font-medium">$0.00 USD</span>
             </div>
             <div class="flex justify-between text-emerald-400">
-              <span>(-) Total de Pagos Realizados:</span>
-              <span id="kpiTotalPagado" class="font-medium">-$1,214.00 USD</span>
+              <span>Pagos Aplicados (Col. P -)</span>
+              <span id="outTotalPagos" class="font-medium">-$0.00 USD</span>
             </div>
-            <div class="hairline-t border-white/10 pt-2 flex justify-between text-[11px] text-neutral-400">
-              <span id="kpiTotalPax">Aforo Global: 62 PAX</span>
-              <span id="kpiTotalJornadas">12 Jornadas Operadas</span>
+            <div class="border-t border-white/10 pt-2 flex justify-between text-[11px] text-neutral-400">
+              <span id="outGlobalPax">Aforo Global: 0 PAX</span>
+              <span id="outGlobalDays">0 Jornadas</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- RECUADRO 2: CLEAR BOAT -->
-        <div class="md:col-span-4 bg-white p-6 rounded-3xl hairline-border flex flex-col justify-between shadow-sm relative overflow-hidden">
-          <div class="flex justify-between items-start mb-4">
+        <!-- RECUADRO 02: CLEAR BOAT -->
+        <article class="md:col-span-4 bg-white p-6 rounded-3xl b-hairline flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-3 mb-5">
             <div>
-              <span class="text-[9px] font-mono-num uppercase tracking-widest text-sky-700 font-semibold block mb-1">Recuadro 02</span>
-              <h2 class="font-serif-title text-base md:text-lg font-bold text-[#0A1926] uppercase">Clear Boat Náutico</h2>
+              <span class="text-[9px] font-data uppercase tracking-widest text-[#0369A1] font-semibold block mb-1">Recuadro 02</span>
+              <h2 class="font-editorial text-base md:text-lg font-bold text-[#0A1926] uppercase tracking-wide">Clear Boat</h2>
             </div>
-            
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl hairline-border bg-neutral-50 text-[10px] font-mono-num uppercase tracking-wider text-neutral-600">
-              <span class="w-2.5 h-[2px] bg-sky-700"></span>
-              <span id="badgeClearboatCount">19 Cupones</span>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl b-hairline bg-[#FAF9F5] text-[10px] font-data uppercase tracking-wider text-neutral-600">
+              <span class="w-2.5 h-[2px] bg-[#0369A1]"></span>
+              <span id="outBoatCount">0 Cupones</span>
             </div>
           </div>
 
-          <div class="my-3">
+          <div class="my-2">
             <div class="flex items-baseline gap-2">
-              <span id="kpiClearboatUSD" class="text-3xl lg:text-4xl font-light font-mono-num text-[#0A1926]">$1,450.00</span>
-              <span class="text-xs font-mono-num text-neutral-400">USD</span>
+              <span id="outBoatUSD" class="text-3xl lg:text-4xl font-light font-data text-[#0A1926]">$0.00</span>
+              <span class="text-xs font-data text-neutral-400">USD</span>
             </div>
-            <p id="kpiClearboatMXN" class="text-xs font-mono-num text-neutral-500 mt-1">Equivalente: $26,100.00 MXN</p>
+            <p id="outBoatMXN" class="text-xs font-data text-neutral-500 mt-1">Equivalente: $0.00 MXN</p>
           </div>
 
-          <div class="hairline-t pt-4 grid grid-cols-2 gap-2 text-xs font-mono-num">
+          <div class="b-hairline-t pt-4 mt-4 grid grid-cols-2 gap-3 text-xs font-data">
             <div>
-              <span class="text-[10px] text-neutral-400 block uppercase">Aforo Cubierto</span>
-              <span id="kpiClearboatPax" class="font-semibold text-neutral-800">60 PAX (57A / 3N)</span>
+              <span class="text-[10px] text-neutral-400 uppercase block">Aforo Cubierto</span>
+              <span id="outBoatPax" class="font-semibold text-neutral-800">0 PAX</span>
             </div>
             <div>
-              <span class="text-[10px] text-neutral-400 block uppercase">Tarifa Neta</span>
-              <span class="font-semibold text-neutral-800">$25.00 USD / PAX</span>
+              <span class="text-[10px] text-neutral-400 uppercase block">Operador</span>
+              <span class="font-semibold text-neutral-800">Enva Tours</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- RECUADRO 3: FOTOGRAFÍA -->
-        <div class="md:col-span-3 bg-white p-6 rounded-3xl hairline-border flex flex-col justify-between shadow-sm relative overflow-hidden border-purple-200/50">
-          <div class="flex justify-between items-start mb-4">
+        <!-- RECUADRO 03: FOTOGRAFÍA -->
+        <article class="md:col-span-3 bg-white p-6 rounded-3xl b-hairline flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-3 mb-5">
             <div>
-              <span class="text-[9px] font-mono-num uppercase tracking-widest text-purple-700 font-semibold block mb-1">Recuadro 03</span>
-              <h2 class="font-serif-title text-base md:text-lg font-bold text-purple-950 uppercase">Fotografía</h2>
+              <span class="text-[9px] font-data uppercase tracking-widest text-[#6B21A8] font-semibold block mb-1">Recuadro 03</span>
+              <h2 class="font-editorial text-base md:text-lg font-bold text-[#0A1926] uppercase tracking-wide">Fotografía</h2>
             </div>
-            
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl hairline-border bg-neutral-50 text-[10px] font-mono-num uppercase tracking-wider text-neutral-600">
-              <span class="w-2.5 h-[2px] bg-purple-700"></span>
-              <span id="badgePhotoCount">2 Cupones</span>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl b-hairline bg-[#FAF9F5] text-[10px] font-data uppercase tracking-wider text-neutral-600">
+              <span class="w-2.5 h-[2px] bg-[#6B21A8]"></span>
+              <span id="outPhotoCount">0 Cupones</span>
             </div>
           </div>
 
-          <div class="my-3">
+          <div class="my-2">
             <div class="flex items-baseline gap-2">
-              <span id="kpiPhotoUSD" class="text-3xl lg:text-4xl font-light font-mono-num text-purple-950">$22.00</span>
-              <span class="text-xs font-mono-num text-purple-500">USD</span>
+              <span id="outPhotoUSD" class="text-3xl lg:text-4xl font-light font-data text-[#0A1926]">$0.00</span>
+              <span class="text-xs font-data text-neutral-400">USD</span>
             </div>
-            <p id="kpiPhotoMXN" class="text-xs font-mono-num text-neutral-500 mt-1">Equivalente: $396.00 MXN</p>
+            <p id="outPhotoMXN" class="text-xs font-data text-neutral-500 mt-1">Equivalente: $0.00 MXN</p>
           </div>
 
-          <div class="hairline-t pt-4 grid grid-cols-2 gap-2 text-xs font-mono-num">
+          <div class="b-hairline-t pt-4 mt-4 grid grid-cols-2 gap-3 text-xs font-data">
             <div>
-              <span class="text-[10px] text-neutral-400 block uppercase">Cupones Registrados</span>
-              <span id="kpiPhotoCupon" class="font-semibold text-purple-900">#895, #830</span>
+              <span class="text-[10px] text-neutral-400 uppercase block">Últimos Folios</span>
+              <span id="outPhotoFolios" class="font-semibold text-neutral-800 truncate block">--</span>
             </div>
             <div>
-              <span class="text-[10px] text-neutral-400 block uppercase">Proveedor</span>
-              <span class="font-semibold text-purple-900">Fotografia</span>
+              <span class="text-[10px] text-neutral-400 uppercase block">Aforo</span>
+              <span id="outPhotoPax" class="font-semibold text-neutral-800">0 PAX</span>
             </div>
           </div>
-        </div>
+        </article>
 
-      </section>
+      </div>
 
-      <!-- CUADRO DE PAGOS Y DÍAS DE LIQUIDACIÓN -->
-      <section class="bg-white rounded-3xl hairline-border p-6 md:p-8 shadow-sm space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 hairline-b pb-4">
+      <!-- TABLA DE LIQUIDACIÓN CRONOLÓGICA -->
+      <div class="bg-white rounded-3xl b-hairline p-6 md:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 b-hairline-b pb-5">
           <div>
-            <h3 class="font-serif-title text-lg font-bold text-[#0A1926] uppercase">Días de Liquidación & Control de Muelle</h3>
-            <p class="text-xs font-mono-num text-neutral-500 mt-1">Auditoría cronológica de servicios operados frente a los abonos del Cuadro de Pagos.</p>
+            <h3 class="font-editorial text-lg font-bold text-[#0A1926] uppercase tracking-wide">Días de Liquidación & Control de Muelle</h3>
+            <p class="text-xs font-data text-neutral-500 mt-1">Desglose por jornada y servicio comparado contra los pagos registrados en la Columna P (solo lectura).</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="px-3 py-1.5 rounded-xl hairline-border bg-neutral-50 text-[11px] font-mono-num text-neutral-600">
-              Pago 1: $500.00 USD
-            </span>
-            <span class="px-3 py-1.5 rounded-xl hairline-border bg-neutral-50 text-[11px] font-mono-num text-neutral-600">
-              Pago 2: $714.00 USD
-            </span>
-            <span id="cuadroPagosBadge" class="px-3 py-1.5 rounded-xl hairline-border bg-emerald-50 text-[11px] font-mono-num text-emerald-800 font-semibold border-emerald-200">
-              Total Pagado: $1,214.00 USD
-            </span>
-          </div>
+          <div id="paymentsBar" class="flex flex-wrap items-center gap-2"></div>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs font-mono-num">
-            <thead class="bg-neutral-50 uppercase tracking-widest text-[9px] text-neutral-400 hairline-b">
+          <table class="w-full text-left text-xs font-data">
+            <thead class="bg-[#FAF9F5] uppercase tracking-widest text-[9px] text-neutral-400 b-hairline-b">
               <tr>
                 <th class="px-4 py-3">Fecha</th>
-                <th class="px-4 py-3">Servicio / Paquete</th>
+                <th class="px-4 py-3">Servicio</th>
                 <th class="px-4 py-3">Cupones</th>
                 <th class="px-4 py-3 text-center">PAX</th>
-                <th class="px-4 py-3 text-right">Importe USD</th>
+                <th class="px-4 py-3 text-right">Total Col. P (USD)</th>
                 <th class="px-4 py-3 text-right">Equivalente MXN</th>
                 <th class="px-4 py-3 text-center">Estatus</th>
               </tr>
             </thead>
-            <tbody id="settlementTableBody" class="divide-y divide-neutral-100 font-light">
-              <!-- Se renderiza dinámicamente -->
-            </tbody>
-            <tfoot class="bg-neutral-50 hairline-t font-semibold">
+            <tbody id="settlementRows" class="divide-y divide-neutral-100"></tbody>
+            <tfoot class="bg-[#FAF9F5] b-hairline-t font-semibold">
               <tr>
-                <td colspan="3" class="px-4 py-3 uppercase tracking-wider text-[10px]">Totales Generales</td>
-                <td id="tfootPax" class="px-4 py-3 text-center">62</td>
-                <td id="tfootTotalUSD" class="px-4 py-3 text-right text-[#0A1926]">$1,472.00 USD</td>
-                <td id="tfootTotalMXN" class="px-4 py-3 text-right text-neutral-500">$26,496.00 MXN</td>
-                <td id="tfootSaldoResta" class="px-4 py-3 text-center text-amber-600">Resta: $258 USD</td>
+                <td colspan="3" class="px-4 py-3 uppercase tracking-wider text-[10px]">Totales Consolidados</td>
+                <td id="footSettlementPax" class="px-4 py-3 text-center">0</td>
+                <td id="footSettlementUSD" class="px-4 py-3 text-right text-[#0A1926]">$0.00 USD</td>
+                <td id="footSettlementMXN" class="px-4 py-3 text-right text-neutral-500">$0.00 MXN</td>
+                <td id="footSettlementSaldo" class="px-4 py-3 text-center text-amber-700">Pendiente: $0.00 USD</td>
               </tr>
             </tfoot>
           </table>
         </div>
-      </section>
+      </div>
 
-      <!-- VISUALIZACIÓN GRÁFICA -->
-      <section class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        
-        <div class="md:col-span-6 bg-white p-6 rounded-3xl hairline-border shadow-sm flex flex-col justify-between">
-          <div class="flex justify-between items-center mb-4">
-            <h4 class="font-serif-title text-sm font-bold text-[#0A1926] uppercase">Facturación por Jornada</h4>
-            <span class="text-[10px] font-mono-num text-neutral-400">USD</span>
+      <!-- GRÁFICAS -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-6 bg-white p-6 rounded-3xl b-hairline flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-editorial text-sm font-bold text-[#0A1926] uppercase">Facturación por Jornada</h4>
+            <span class="text-[10px] font-data text-neutral-400">USD</span>
           </div>
           <div class="h-64">
-            <canvas id="chartDailyBilling"></canvas>
-          </div>
-          <div class="hairline-t pt-3 mt-2 text-[10px] font-mono-num text-neutral-400 text-center">
-            Desglose cronológico por fecha de operación en muelle
+            <canvas id="canvasDaily"></canvas>
           </div>
         </div>
 
-        <div class="md:col-span-3 bg-white p-6 rounded-3xl hairline-border shadow-sm flex flex-col justify-between">
-          <div class="flex justify-between items-center mb-4">
-            <h4 class="font-serif-title text-sm font-bold text-[#0A1926] uppercase">Aforo Demográfico</h4>
-            <span id="chartDemoSubtitle" class="text-[10px] font-mono-num text-neutral-400">62 PAX</span>
+        <div class="md:col-span-3 bg-white p-6 rounded-3xl b-hairline flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-editorial text-sm font-bold text-[#0A1926] uppercase">Adultos y Niños</h4>
+            <span id="labelDemoTotal" class="text-[10px] font-data text-neutral-400">0 PAX</span>
           </div>
-          <div class="h-48 relative flex items-center justify-center">
-            <canvas id="chartDemographics"></canvas>
+          <div class="h-48 flex items-center justify-center">
+            <canvas id="canvasDemo"></canvas>
           </div>
-          <div class="hairline-t pt-3 grid grid-cols-2 text-center text-[10px] font-mono-num">
+          <div class="b-hairline-t pt-3 grid grid-cols-2 text-center text-[10px] font-data">
             <div>
-              <span id="chartLabelAdultos" class="text-neutral-900 block font-semibold">Adultos (95%)</span>
-              <span id="chartPaxAdultos" class="text-neutral-400">59 PAX</span>
+              <span id="labelAdultsPct" class="font-semibold text-[#0A1926] block">Adultos (0%)</span>
+              <span id="labelAdultsNum" class="text-neutral-400">0 PAX</span>
             </div>
             <div>
-              <span id="chartLabelNinos" class="text-amber-700 block font-semibold">Niños (5%)</span>
-              <span id="chartPaxNinos" class="text-neutral-400">3 PAX</span>
+              <span id="labelKidsPct" class="font-semibold text-amber-700 block">Niños (0%)</span>
+              <span id="labelKidsNum" class="text-neutral-400">0 PAX</span>
             </div>
           </div>
         </div>
 
-        <div class="md:col-span-3 bg-white p-6 rounded-3xl hairline-border shadow-sm flex flex-col justify-between">
-          <div class="flex justify-between items-center mb-4">
-            <h4 class="font-serif-title text-sm font-bold text-[#0A1926] uppercase">Proporción Paquetes</h4>
-            <span class="text-[10px] font-mono-num text-neutral-400">USD</span>
+        <div class="md:col-span-3 bg-white p-6 rounded-3xl b-hairline flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-editorial text-sm font-bold text-[#0A1926] uppercase">Proporción Paquetes</h4>
+            <span class="text-[10px] font-data text-neutral-400">USD</span>
           </div>
-          <div class="h-48 relative flex items-center justify-center">
-            <canvas id="chartPackageShare"></canvas>
+          <div class="h-48 flex items-center justify-center">
+            <canvas id="canvasMix"></canvas>
           </div>
-          <div class="hairline-t pt-3 grid grid-cols-2 text-center text-[10px] font-mono-num">
+          <div class="b-hairline-t pt-3 grid grid-cols-2 text-center text-[10px] font-data">
             <div>
-              <span class="text-sky-800 block font-semibold">Clear Boat</span>
-              <span id="chartValClearboat" class="text-neutral-400">$1,450.00</span>
+              <span class="font-semibold text-[#0369A1] block">Clear Boat</span>
+              <span id="labelMixBoat" class="text-neutral-400">$0.00</span>
             </div>
             <div>
-              <span class="text-purple-800 block font-semibold">Fotografía</span>
-              <span id="chartValPhoto" class="text-neutral-400">$22.00</span>
+              <span class="font-semibold text-[#6B21A8] block">Fotografía</span>
+              <span id="labelMixPhoto" class="text-neutral-400">$0.00</span>
             </div>
           </div>
         </div>
+      </div>
 
-      </section>
+    </section>
 
-    </div>
-
-    <!-- SECCIÓN 2: VISTA DE CUPONES A DOBLE RECUADRO -->
-    <div id="view-cupones" class="hidden space-y-8 animate-editorial">
-      
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <!-- VISTA 02: CUPONES EN COLUMNAS SEPARADAS -->
+    <section id="sectionCupones" class="hidden space-y-8 view-enter">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="font-serif-title text-xl font-bold text-[#0A1926] uppercase">Auditoría Individual de Cupones</h2>
-          <p class="text-xs font-mono-num text-neutral-500 mt-1">Disposición en columnas separadas para navegación e imagen digital.</p>
+          <h2 class="font-editorial text-xl font-bold text-[#0A1926] uppercase tracking-wide">Auditoría Individual de Cupones</h2>
+          <p class="text-xs font-data text-neutral-500 mt-1">Separación estricta por columna entre embarcación Clear Boat y Fotografía.</p>
         </div>
-        <div id="verifiedRecordsCount" class="text-xs font-mono-num text-neutral-400">
-          21 registros oficiales verificados
+        <div id="outRecordsCount" class="px-3 py-1.5 rounded-xl b-hairline bg-white text-[10px] font-data uppercase tracking-wider text-neutral-600">
+          0 registros
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- COLUMNA IZQUIERDA: RECUADRO CLEAR BOAT (19 CUPONES) -->
-        <div class="lg:col-span-8 bg-white rounded-3xl hairline-border p-6 shadow-sm space-y-5">
-          <div class="flex justify-between items-center hairline-b pb-4">
+
+        <!-- COLUMNA IZQUIERDA: CLEAR BOAT -->
+        <div class="lg:col-span-8 bg-white rounded-3xl b-hairline p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 b-hairline-b pb-4">
             <div>
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>
-                <h3 class="font-serif-title text-base font-bold text-[#0A1926] uppercase">Recuadro: Clear Boat Náutico</h3>
+                <span class="w-3 h-[2px] bg-[#0369A1]"></span>
+                <h3 class="font-editorial text-base font-bold text-[#0A1926] uppercase">Clear Boat Náutico</h3>
               </div>
-              <span class="text-[10px] font-mono-num text-neutral-400 mt-0.5 block">Proveedor: Enva Tours • Tarifa fija: $25 USD / adulto</span>
+              <span class="text-[10px] font-data text-neutral-400 block mt-0.5">Operador: Enva Tours</span>
             </div>
-            
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl hairline-border bg-neutral-50 text-[10px] font-mono-num uppercase tracking-wider text-neutral-600">
-              <span class="w-2.5 h-[2px] bg-sky-700"></span>
-              <span id="cuponesSubtotalClearboat">Subtotal: $1,450.00 USD</span>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl b-hairline bg-[#FAF9F5] text-[10px] font-data uppercase tracking-wider text-neutral-600">
+              <span class="w-2.5 h-[2px] bg-[#0369A1]"></span>
+              <span id="subBoatHeader">Subtotal: $0.00 USD</span>
             </div>
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs font-mono-num">
-              <thead class="bg-neutral-50 uppercase tracking-widest text-[9px] text-neutral-400 hairline-b">
+            <table class="w-full text-left text-xs font-data">
+              <thead class="bg-[#FAF9F5] uppercase tracking-widest text-[9px] text-neutral-400 b-hairline-b">
                 <tr>
                   <th class="px-3 py-3">Cupón</th>
                   <th class="px-3 py-3">Fecha</th>
                   <th class="px-3 py-3 text-center">Adultos</th>
                   <th class="px-3 py-3 text-center">Niños</th>
                   <th class="px-3 py-3 text-right">Depósito</th>
-                  <th class="px-3 py-3 text-right">Total USD</th>
-                  <th class="px-3 py-3 text-center">Acción</th>
+                  <th class="px-3 py-3 text-right">Total Col. P</th>
+                  <th class="px-3 py-3 text-center">Detalle</th>
                 </tr>
               </thead>
-              <tbody id="clearboatTableBody" class="divide-y divide-neutral-100 font-light">
-                <!-- Se inyecta dinámicamente -->
-              </tbody>
-              <tfoot class="bg-neutral-50 hairline-t font-semibold">
+              <tbody id="boatTableRows" class="divide-y divide-neutral-100"></tbody>
+              <tfoot class="bg-[#FAF9F5] b-hairline-t font-semibold">
                 <tr>
                   <td colspan="2" class="px-3 py-3 uppercase tracking-wider text-[9px]">Subtotal Clear Boat</td>
-                  <td id="tfootClearboatAdultos" class="px-3 py-3 text-center">57</td>
-                  <td id="tfootClearboatNinos" class="px-3 py-3 text-center">3</td>
-                  <td id="tfootClearboatDeposito" class="px-3 py-3 text-right text-emerald-600">$1,450.00</td>
-                  <td id="tfootClearboatTotal" class="px-3 py-3 text-right text-[#0A1926]">$1,450.00 USD</td>
-                  <td id="tfootClearboatCount" class="px-3 py-3 text-center text-neutral-400">19 Vouchers</td>
+                  <td id="footBoatAdults" class="px-3 py-3 text-center">0</td>
+                  <td id="footBoatKids" class="px-3 py-3 text-center">0</td>
+                  <td id="footBoatDep" class="px-3 py-3 text-right text-emerald-700">$0.00</td>
+                  <td id="footBoatTotal" class="px-3 py-3 text-right text-[#0A1926]">$0.00 USD</td>
+                  <td id="footBoatCount" class="px-3 py-3 text-center text-neutral-400">0</td>
                 </tr>
               </tfoot>
             </table>
           </div>
         </div>
 
-        <!-- COLUMNA DERECHA: RECUADRO FOTOGRAFÍA (2 CUPONES) -->
-        <div class="lg:col-span-4 bg-white rounded-3xl hairline-border p-6 shadow-sm space-y-5 border-purple-200/60">
-          <div class="flex justify-between items-center hairline-b pb-4">
+        <!-- COLUMNA DERECHA: FOTOGRAFÍA -->
+        <div class="lg:col-span-4 bg-white rounded-3xl b-hairline p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 b-hairline-b pb-4">
             <div>
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
-                <h3 class="font-serif-title text-base font-bold text-purple-950 uppercase">Recuadro: Fotografía</h3>
+                <span class="w-3 h-[2px] bg-[#6B21A8]"></span>
+                <h3 class="font-editorial text-base font-bold text-[#0A1926] uppercase">Fotografía</h3>
               </div>
-              <span class="text-[10px] font-mono-num text-neutral-400 mt-0.5 block">Proveedor: Fotografia • Paquetes Especiales</span>
+              <span class="text-[10px] font-data text-neutral-400 block mt-0.5">Rubro Fotográfico Independiente</span>
             </div>
-            
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl hairline-border bg-neutral-50 text-[10px] font-mono-num uppercase tracking-wider text-neutral-600">
-              <span class="w-2.5 h-[2px] bg-purple-700"></span>
-              <span id="cuponesSubtotalPhoto">2 Servicios</span>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl b-hairline bg-[#FAF9F5] text-[10px] font-data uppercase tracking-wider text-neutral-600">
+              <span class="w-2.5 h-[2px] bg-[#6B21A8]"></span>
+              <span id="subPhotoHeader">0 Servicios</span>
             </div>
           </div>
 
-          <div id="photoCardsContainer" class="space-y-4">
-            <!-- Se inyectan fichas fotográficas dinámicamente -->
-          </div>
-
-          <div class="p-4 rounded-2xl bg-neutral-50 hairline-border text-[11px] font-mono-num text-neutral-500 leading-relaxed">
-            <strong class="text-neutral-800 block mb-1">Nota de Auditoría:</strong>
-            Los cupones de fotografía (#895 de $14 USD y #830 de $8 USD) corresponden exclusivamente al servicio fotográfico digital y se auditan de forma independiente a la embarcación de Enva Tours.
-          </div>
+          <div id="photoCardList" class="space-y-3.5 max-h-[760px] overflow-y-auto pr-1"></div>
         </div>
 
       </div>
+    </section>
 
-    </div>
-
-    <!-- 4. BOTÓN ABAJO PARA ACTUALIZAR GOOGLE SHEET -->
-    <section class="p-5 md:p-6 rounded-3xl hairline-border bg-white shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-2xl hairline-border bg-neutral-50 flex items-center justify-center text-neutral-700">
+    <!-- BARRA INFERIOR DE SINCRONIZACIÓN CON GOOGLE SHEETS -->
+    <section class="bg-white rounded-3xl b-hairline p-5 md:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 w-full sm:w-auto">
+        <div class="w-10 h-10 rounded-xl b-hairline bg-[#FAF9F5] flex items-center justify-center text-[#0A1926] shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7v10c0 1.1.9 2 2 2h12a2 2 0 002-2V7M4 7l2-3h12l2 3M4 7h16M9 12h6M9 16h4"/>
           </svg>
         </div>
         <div>
-          <span class="text-xs font-mono-num font-semibold text-[#0A1926] uppercase block">Conexión con Google Sheets</span>
-          <span id="syncStatusLabel" class="text-[10px] font-mono-num text-neutral-400 block mt-0.5">Sincronizado vía TSV oficial • Última comprobación al iniciar</span>
+          <span class="text-xs font-data font-semibold uppercase tracking-wider text-[#0A1926] block">Sincronización Google Sheets</span>
+          <span id="syncMetaText" class="text-[11px] font-data text-neutral-500 block mt-0.5">Conectando con hoja publicada...</span>
         </div>
       </div>
 
-      <button id="syncSheetBtn" onclick="syncFromGoogleSheet()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0A1926] text-white text-xs font-mono-num uppercase tracking-wider hover:opacity-90 transition touch-press flex items-center justify-center gap-2.5">
-        <svg id="syncSpinner" class="w-4 h-4 transition-transform duration-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+      <button type="button" id="manualSyncBtn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0A1926] text-white text-xs font-data uppercase tracking-widest hover:opacity-90 press-fx flex items-center justify-center gap-2.5">
+        <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h5M20 20v-5h-5M5.6 9A7.5 7.5 0 0119 7.2M18.4 15A7.5 7.5 0 015 16.8"/>
         </svg>
-        <span id="syncBtnText">Actualizar Datos</span>
+        <span id="syncBtnLabel">Actualizar Datos</span>
       </button>
     </section>
 
   </main>
 
-  <!-- 5. MODAL DETALLE DE CUPÓN -->
-  <div id="couponDetailModal" class="fixed inset-0 z-50 bg-[#0A1926]/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto hairline-border p-6 md:p-8 relative shadow-2xl animate-editorial">
-      <div class="flex justify-between items-start hairline-b pb-4 mb-6">
+  <!-- MODAL FICHA DE CUPÓN -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0A1926]/65 backdrop-blur-sm p-4">
+    <div id="detailModalCard" class="bg-white rounded-3xl b-hairline max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 md:p-8 view-enter">
+      <div class="flex items-start justify-between gap-4 b-hairline-b pb-4 mb-6">
         <div>
-          <span id="modalPackageBadge" class="text-[9px] font-mono-num uppercase tracking-widest font-semibold px-2.5 py-1 rounded-lg inline-block mb-1 hairline-border bg-neutral-50 text-neutral-700"></span>
-          <h3 id="modalCouponTitle" class="font-serif-title text-xl md:text-2xl font-bold text-[#0A1926]"></h3>
-          <span id="modalCouponSubtitle" class="text-xs font-mono-num text-neutral-400"></span>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg b-hairline bg-[#FAF9F5] text-[9px] font-data uppercase tracking-widest text-neutral-700 mb-2">
+            <span id="modalAccentBar" class="w-2.5 h-[2px] bg-[#0369A1]"></span>
+            <span id="modalServiceTag">Clear Boat</span>
+          </div>
+          <h3 id="modalHeading" class="font-editorial text-xl font-bold text-[#0A1926] uppercase">Cupón</h3>
+          <p id="modalSubheading" class="text-xs font-data text-neutral-400 mt-0.5"></p>
         </div>
-        <button onclick="closeCouponModal()" class="text-neutral-400 hover:text-black text-xs font-mono-num">Cerrar</button>
+        <button type="button" id="modalCloseTop" class="px-3 py-1.5 rounded-xl b-hairline bg-[#FAF9F5] text-[11px] font-data uppercase tracking-wider text-neutral-600 hover:text-black">Cerrar</button>
       </div>
 
-      <div id="modalCouponBody" class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono-num"></div>
+      <div id="modalGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-data"></div>
 
-      <div class="hairline-t pt-5 mt-6 flex justify-end">
-        <button onclick="closeCouponModal()" class="px-5 py-2.5 rounded-xl bg-neutral-100 text-xs font-mono-num text-neutral-700 hover:bg-neutral-200 transition">
+      <div class="b-hairline-t pt-5 mt-6 flex justify-end">
+        <button type="button" id="modalCloseBottom" class="px-5 py-2.5 rounded-xl b-hairline bg-[#FAF9F5] text-xs font-data uppercase tracking-wider text-neutral-700 hover:text-black press-fx">
           Cerrar Detalle
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Botón Volver Arriba -->
-  <button id="backToTopBtn" onclick="scrollToTop()" class="fixed bottom-6 right-6 z-30 p-3.5 rounded-2xl bg-white/90 backdrop-blur-md hairline-border shadow-lg hidden items-center gap-2 text-xs font-mono-num text-[#0A1926] touch-press transition">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  <!-- BOTÓN SUBIR -->
+  <button type="button" id="scrollTopBtn" class="hidden fixed bottom-6 right-6 z-30 px-4 py-3 rounded-xl bg-white/95 backdrop-blur b-hairline text-xs font-data uppercase tracking-wider text-[#0A1926] press-fx items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
     <span class="hidden sm:inline">Arriba</span>
   </button>
 
-  <!-- 6. LÓGICA DE DATOS, SINCRONIZACIÓN Y GRÁFICOS -->
   <script>
-    const TSV_ENDPOINT = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQRCjHLZnyYx6iVukzsUYGPD-AB5J_r8ly86mNzBqBYZ9Qks_-etXgQ6UUtLViSRJNQlWlYhEWj7put/pub?output=tsv";
+    (() => {
+      // ============================================================
+      // CONFIGURACIÓN DE GOOGLE SHEETS (GET SIMPLE SIN PREFLIGHT CORS)
+      // ============================================================
+      const PUB_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQRCjHLZnyYx6iVukzsUYGPD-AB5J_r8ly86mNzBqBYZ9Qks_-etXgQ6UUtLViSRJNQlWlYhEWj7put/pub";
 
-    // 21 REGISTROS OFICIALES EN MEMORIA DE RESPALDO
-    let CURRENT_RECORDS = [
-      { Actividad: "Clear Boat", Cupon: "858", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "29/09/26", "Día de operación": "29/09/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "860", Servicio: "Clear Boat", Adultos: "7", Niños: "", Día: "30/09/26", "Día de operación": "30/09/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "175", Moneda: "USD", "Tipo de cambio": "18", Deposito: "175", Balance: "0", "Total Del Tour": "175", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "856", Servicio: "Clear Boat", Adultos: "6", Niños: "", Día: "30/09/26", "Día de operación": "30/09/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "150", Moneda: "USD", "Tipo de cambio": "18", Deposito: "150", Balance: "0", "Total Del Tour": "150", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "864", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "03/10/26", "Día de operación": "03/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "865", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "03/10/26", "Día de operación": "03/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "867", Servicio: "Clear Boat", Adultos: "1", Niños: "", Día: "03/10/26", "Día de operación": "03/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "25", Moneda: "USD", "Tipo de cambio": "18", Deposito: "25", Balance: "0", "Total Del Tour": "25", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "894", Servicio: "Clear Boat", Adultos: "2", Niños: "3", Día: "13/10/26", "Día de operación": "13/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Fotografia", Cupon: "895", Servicio: "Fotografia", Adultos: "1", Niños: "", Día: "13/10/26", "Día de operación": "13/10/26", Provedor: "Fotorgrafia", "Costo Reporte neto por persona": "14", "Costo Reporte neto por total de reserva": "14", Moneda: "USD", "Tipo de cambio": "18", Deposito: "14", Balance: "0", "Total Del Tour": "14", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "917", Servicio: "Clear Boat", Adultos: "3", Niños: "", Día: "22/10/26", "Día de operación": "22/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "75", Moneda: "USD", "Tipo de cambio": "18", Deposito: "75", Balance: "0", "Total Del Tour": "75", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "925", Servicio: "Clear Boat", Adultos: "11", Niños: "", Día: "24/10/26", "Día de operación": "24/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "275", Moneda: "USD", "Tipo de cambio": "18", Deposito: "275", Balance: "0", "Total Del Tour": "275", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "926", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "24/10/26", "Día de operación": "24/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "937", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "26/10/26", "Día de operación": "26/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "945", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "27/10/26", "Día de operación": "27/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "948", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "27/10/26", "Día de operación": "27/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "977", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "28/10/26", "Día de operación": "28/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "976", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "28/10/26", "Día de operación": "28/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "828", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "30/10/26", "Día de operación": "30/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" },
-      { Actividad: "Fotografia", Cupon: "830", Servicio: "Fotografia", Adultos: "1", Niños: "", Día: "30/10/26", "Día de operación": "30/10/26", Provedor: "Fotografia", "Costo Reporte neto por persona": "8", "Costo Reporte neto por total de reserva": "8", Moneda: "USD", "Tipo de cambio": "18", Deposito: "8", Balance: "0", "Total Del Tour": "8", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "831", Servicio: "Clear Boat", Adultos: "3", Niños: "", Día: "30/10/26", "Día de operación": "30/10/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "75", Moneda: "USD", "Tipo de cambio": "18", Deposito: "75", Balance: "0", "Total Del Tour": "75", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "845", Servicio: "Clear Boat", Adultos: "3", Niños: "", Día: "06/11/26", "Día de operación": "06/11/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "75", Moneda: "USD", "Tipo de cambio": "18", Deposito: "75", Balance: "0", "Total Del Tour": "75", Locación: "Lighthouse" },
-      { Actividad: "Clear Boat", Cupon: "842", Servicio: "Clear Boat", Adultos: "2", Niños: "", Día: "07/11/26", "Día de operación": "07/11/26", Provedor: "Enva Tours", "Costo Reporte neto por persona": "25", "Costo Reporte neto por total de reserva": "50", Moneda: "USD", "Tipo de cambio": "18", Deposito: "50", Balance: "0", "Total Del Tour": "50", Locación: "Lighthouse" }
-    ];
-
-    let TOTAL_PAGOS_ACUMULADOS = 1214.00;
-    let currentRoute = 'resumen';
-
-    function numVal(v) {
-      if (!v) return 0;
-      if (typeof v === 'number') return v;
-      const clean = String(v).replace(/[^0-9.-]+/g, '');
-      return parseFloat(clean) || 0;
-    }
-
-    function formatUSD(v) {
-      return `$${numVal(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    }
-
-    function formatMXN(v) {
-      return `$${(numVal(v) * 18).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    }
-
-    // Parseador dinámico que lee filas de tours y pagos
-    function parseGoogleSheetTSV(tsvText) {
-      const lines = tsvText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
-      if (lines.length < 2) return null;
-
-      const headers = lines[0].split('\t').map(h => h.trim());
-      const parsedRecords = [];
-      let totalPagosDetectados = 0;
-      let inPaymentSection = false;
-
-      for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split('\t').map(c => c.trim());
-        const col0 = (cols[0] || '').toLowerCase();
-        const col1 = (cols[1] || '').toLowerCase();
-
-        if (col0.includes('cuadro de pagos') || col1.includes('cuadro de pagos')) {
-          inPaymentSection = true;
-          continue;
-        }
-
-        if (inPaymentSection) {
-          if (col0.startsWith('pago') || col1.startsWith('pago')) {
-            for (let c of cols) {
-              const n = numVal(c);
-              if (n > 0) { totalPagosDetectados += n; break; }
-            }
-          }
-          continue;
-        }
-
-        const cupon = cols[1];
-        const actividad = cols[0];
-        if (!cupon && !actividad) continue;
-        if (col0 === 'total' || col0.startsWith('suma')) continue;
-
-        let rowObj = {};
-        headers.forEach((h, idx) => {
-          rowObj[h] = cols[idx] !== undefined ? cols[idx] : '';
-        });
-        parsedRecords.push(rowObj);
-      }
-
-      return {
-        records: parsedRecords,
-        totalPagos: totalPagosDetectados > 0 ? totalPagosDetectados : 1214.00
-      };
-    }
-
-    async function syncFromGoogleSheet(isSilent = false) {
-      const btn = document.getElementById('syncSheetBtn');
-      const spinner = document.getElementById('syncSpinner');
-      const btnText = document.getElementById('syncBtnText');
-      const statusLabel = document.getElementById('syncStatusLabel');
-
-      if (!isSilent) {
-        spinner.classList.add('animate-spin');
-        btnText.innerText = "Sincronizando...";
-        btn.disabled = true;
-      }
-
-      try {
-        const res = await fetch(`${TSV_ENDPOINT}&nocache=${Date.now()}`);
-        if (!res.ok) throw new Error("Fallo de conexión con Google Sheets");
-        const tsvText = await res.text();
-        const parsed = parseGoogleSheetTSV(tsvText);
-
-        if (parsed && parsed.records.length > 0) {
-          CURRENT_RECORDS = parsed.records;
-          TOTAL_PAGOS_ACUMULADOS = parsed.totalPagos;
-          renderAllDashboard();
-
-          const now = new Date();
-          const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          statusLabel.innerText = `Sincronizado vía TSV oficial • Última comprobación: ${timeStr}`;
-
-          if (!isSilent) {
-            btnText.innerText = "Actualizado";
-            setTimeout(() => {
-              btnText.innerText = "Actualizar Datos";
-              spinner.classList.remove('animate-spin');
-              btn.disabled = false;
-            }, 1800);
-          }
-        } else {
-          throw new Error("Estructura de hoja no reconocida");
-        }
-      } catch (err) {
-        console.warn("Usando base de datos en memoria:", err);
-        renderAllDashboard();
-        statusLabel.innerText = "Modo sin conexión activa • Datos en memoria local";
-        if (!isSilent) {
-          btnText.innerText = "Error • Reintentar";
-          spinner.classList.remove('animate-spin');
-          btn.disabled = false;
-          setTimeout(() => { btnText.innerText = "Actualizar Datos"; }, 2500);
-        }
-      }
-    }
-
-    function renderAllDashboard() {
-      const clearboatRows = CURRENT_RECORDS.filter(r => !String(r.Actividad || '').toLowerCase().includes('foto'));
-      const photoRows = CURRENT_RECORDS.filter(r => String(r.Actividad || '').toLowerCase().includes('foto'));
-
-      let sumTotalTour = 0;
-      let totalPax = 0;
-      let totalAdultos = 0;
-      let totalNinos = 0;
-
-      let clearboatTotal = 0;
-      let clearboatAdultos = 0;
-      let clearboatNinos = 0;
-
-      CURRENT_RECORDS.forEach(r => {
-        const t = numVal(r["Total Del Tour"] || r.Total || r["Costo Reporte neto por total de reserva"]);
-        const a = numVal(r.Adultos);
-        const n = numVal(r.Niños);
-        sumTotalTour += t;
-        totalAdultos += a;
-        totalNinos += n;
-        totalPax += (a + n);
-      });
-
-      clearboatRows.forEach(r => {
-        clearboatTotal += numVal(r["Total Del Tour"] || r.Total || r["Costo Reporte neto por total de reserva"]);
-        clearboatAdultos += numVal(r.Adultos);
-        clearboatNinos += numVal(r.Niños);
-      });
-
-      let photoTotal = 0;
-      photoRows.forEach(r => {
-        photoTotal += numVal(r["Total Del Tour"] || r.Total || r["Costo Reporte neto por total de reserva"]);
-      });
-
-      // Precisión exacta solicitada: Saldo Pendiente = Suma Total Del Tour (Columna O) - Suma Total de Pagos
-      const saldoPendiente = sumTotalTour - TOTAL_PAGOS_ACUMULADOS;
-
-      // Recuadro 1: Saldo Pendiente a Liquidar
-      document.getElementById('kpiSaldoUSD').innerText = formatUSD(saldoPendiente);
-      document.getElementById('kpiSaldoMXN').innerText = `Equivalente: ${formatMXN(saldoPendiente)} (TC: $18.00)`;
-      document.getElementById('kpiTotalAcumulado').innerText = `${formatUSD(sumTotalTour)} USD`;
-      document.getElementById('kpiTotalPagado').innerText = `-${formatUSD(TOTAL_PAGOS_ACUMULADOS)} USD`;
-      document.getElementById('kpiTotalPax').innerText = `Aforo Global: ${totalPax} PAX`;
-
-      // Recuadro 2: Clear Boat
-      document.getElementById('badgeClearboatCount').innerText = `${clearboatRows.length} Cupones`;
-      document.getElementById('kpiClearboatUSD').innerText = formatUSD(clearboatTotal);
-      document.getElementById('kpiClearboatMXN').innerText = `Equivalente: ${formatMXN(clearboatTotal)}`;
-      document.getElementById('kpiClearboatPax').innerText = `${clearboatAdultos + clearboatNinos} PAX (${clearboatAdultos}A / ${clearboatNinos}N)`;
-
-      // Recuadro 3: Fotografía
-      document.getElementById('badgePhotoCount').innerText = `${photoRows.length} Cupones`;
-      document.getElementById('kpiPhotoUSD').innerText = formatUSD(photoTotal);
-      document.getElementById('kpiPhotoMXN').innerText = `Equivalente: ${formatMXN(photoTotal)}`;
-      if (photoRows.length > 0) {
-        document.getElementById('kpiPhotoCupon').innerText = photoRows.map(p => `#${p.Cupon}`).join(', ');
-      }
-
-      // Footers
-      document.getElementById('cuadroPagosBadge').innerText = `Total Pagado: ${formatUSD(TOTAL_PAGOS_ACUMULADOS)} USD`;
-      document.getElementById('tfootPax').innerText = totalPax;
-      document.getElementById('tfootTotalUSD').innerText = `${formatUSD(sumTotalTour)} USD`;
-      document.getElementById('tfootTotalMXN').innerText = `${formatMXN(sumTotalTour)} MXN`;
-      document.getElementById('tfootSaldoResta').innerText = `Resta: $${saldoPendiente.toFixed(0)} USD`;
-
-      document.getElementById('verifiedRecordsCount').innerText = `${CURRENT_RECORDS.length} registros oficiales verificados`;
-      document.getElementById('cuponesSubtotalClearboat').innerText = `Subtotal: ${formatUSD(clearboatTotal)} USD`;
-      document.getElementById('cuponesSubtotalPhoto').innerText = `${photoRows.length} Servicios`;
-
-      document.getElementById('tfootClearboatAdultos').innerText = clearboatAdultos;
-      document.getElementById('tfootClearboatNinos').innerText = clearboatNinos;
-      document.getElementById('tfootClearboatDeposito').innerText = formatUSD(clearboatTotal);
-      document.getElementById('tfootClearboatTotal').innerText = `${formatUSD(clearboatTotal)} USD`;
-      document.getElementById('tfootClearboatCount').innerText = `${clearboatRows.length} Vouchers`;
-
-      // Render Tablas
-      renderSettlementSchedule(CURRENT_RECORDS, TOTAL_PAGOS_ACUMULADOS);
-      renderClearboatTable(clearboatRows);
-      renderPhotoCards(photoRows);
-
-      // Render Gráficos
-      updateCharts(CURRENT_RECORDS, totalAdultos, totalNinos, clearboatTotal, photoTotal);
-    }
-
-    function renderSettlementSchedule(records, totalPagado) {
-      const tbody = document.getElementById('settlementTableBody');
-      if (!tbody) return;
-      tbody.innerHTML = '';
-
-      const groups = {};
-      records.forEach(r => {
-        const fecha = r["Día de operación"] || r.Día || "S/F";
-        const isPhoto = String(r.Actividad || '').toLowerCase().includes('foto');
-        const key = `${fecha}_${isPhoto ? 'FOTO' : 'BOAT'}`;
-
-        if (!groups[key]) {
-          groups[key] = {
-            fecha: fecha,
-            isPhoto: isPhoto,
-            cupones: [],
-            adultos: 0,
-            ninos: 0,
-            totalUSD: 0
-          };
-        }
-        groups[key].cupones.push(`#${r.Cupon}`);
-        groups[key].adultos += numVal(r.Adultos);
-        groups[key].ninos += numVal(r.Niños);
-        groups[key].totalUSD += numVal(r["Total Del Tour"] || r.Total || r["Costo Reporte neto por total de reserva"]);
-      });
-
-      let runningAccum = 0;
-      const groupKeys = Object.keys(groups);
-      document.getElementById('kpiTotalJornadas').innerText = `${groupKeys.length} Jornadas Operadas`;
-
-      groupKeys.forEach(k => {
-        const g = groups[k];
-        runningAccum += g.totalUSD;
-        const isLiquidado = runningAccum <= (totalPagado + 0.01);
-
-        const tr = document.createElement('tr');
-        if (g.isPhoto) {
-          tr.className = "hover:bg-purple-50/40 transition bg-purple-50/20 border-l-2 border-purple-500";
-        } else {
-          tr.className = "hover:bg-neutral-50/50 transition";
-        }
-
-        const paxText = g.ninos > 0 ? `${g.adultos + g.ninos} (${g.adultos}A+${g.ninos}N)` : `${g.adultos + g.ninos}`;
-        const serviceBadge = g.isPhoto ? `<span class="text-purple-800 font-semibold">[Fotografia]</span>` : `<span class="text-sky-800 font-medium">[Clear Boat]</span>`;
-        const statusBadge = isLiquidado ? `<span class="text-[10px] text-emerald-600">Liquidado</span>` : `<span class="text-[10px] text-amber-600">En Saldo</span>`;
-
-        tr.innerHTML = `
-          <td class="px-4 py-3 font-medium">${g.fecha}</td>
-          <td class="px-4 py-3">${serviceBadge}</td>
-          <td class="px-4 py-3 font-semibold">${g.cupones.join(', ')}</td>
-          <td class="px-4 py-3 text-center font-semibold">${paxText}</td>
-          <td class="px-4 py-3 text-right font-medium">${formatUSD(g.totalUSD)}</td>
-          <td class="px-4 py-3 text-right text-neutral-500">${formatMXN(g.totalUSD)}</td>
-          <td class="px-4 py-3 text-center">${statusBadge}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderClearboatTable(clearboatRows) {
-      const tbody = document.getElementById('clearboatTableBody');
-      if (!tbody) return;
-      tbody.innerHTML = '';
-
-      clearboatRows.forEach(item => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-neutral-50 transition cursor-pointer";
-        tr.onclick = () => openCouponModal(item.Cupon);
-        tr.innerHTML = `
-          <td class="px-3 py-3 font-semibold text-sky-800">#${item.Cupon}</td>
-          <td class="px-3 py-3 text-neutral-600">${item.Día}</td>
-          <td class="px-3 py-3 text-center">${item.Adultos}</td>
-          <td class="px-3 py-3 text-center text-neutral-400">${item.Niños || '—'}</td>
-          <td class="px-3 py-3 text-right text-emerald-600">${formatUSD(item.Deposito || item["Total Del Tour"] || item.Total)}</td>
-          <td class="px-3 py-3 text-right font-medium">${formatUSD(item["Total Del Tour"] || item.Total)}</td>
-          <td class="px-3 py-3 text-center text-neutral-400 hover:text-black">Ver</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderPhotoCards(photoRows) {
-      const container = document.getElementById('photoCardsContainer');
-      if (!container) return;
-      container.innerHTML = '';
-
-      photoRows.forEach(item => {
-        const valUSD = numVal(item["Total Del Tour"] || item.Total || 14);
-        const div = document.createElement('div');
-        div.onclick = () => openCouponModal(item.Cupon);
-        div.className = "p-5 rounded-2xl bg-purple-50/40 hairline-border border-purple-200/80 cursor-pointer hover:border-purple-500 transition group space-y-4";
-        div.innerHTML = `
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[10px] font-mono-num uppercase tracking-widest text-purple-700 font-semibold block">Folio Exclusivo</span>
-              <span class="text-xl font-bold font-mono-num text-purple-950">Cupón #${item.Cupon}</span>
-            </div>
-            <span class="text-xs font-mono-num text-purple-600 group-hover:translate-x-1 transition duration-200">Ficha</span>
-          </div>
-
-          <div class="space-y-2 text-xs font-mono-num">
-            <div class="flex justify-between text-neutral-600">
-              <span>Fecha de Jornada:</span>
-              <span class="font-medium text-neutral-900">${item.Día}</span>
-            </div>
-            <div class="flex justify-between text-neutral-600">
-              <span>Aforo Cubierto:</span>
-              <span class="font-medium text-neutral-900">${item.Adultos || 1} PAX</span>
-            </div>
-            <div class="flex justify-between text-neutral-600">
-              <span>Depósito Registrado:</span>
-              <span class="font-medium text-emerald-600">${formatUSD(item.Deposito || valUSD)}</span>
-            </div>
-            <div class="flex justify-between text-neutral-600">
-              <span>Costo Neto Reporte:</span>
-              <span class="font-semibold text-purple-950">${formatUSD(valUSD)}</span>
-            </div>
-            <div class="flex justify-between text-neutral-600">
-              <span>Equivalente en MXN:</span>
-              <span class="font-medium text-neutral-900">${formatMXN(valUSD)}</span>
-            </div>
-          </div>
-
-          <div class="hairline-t border-purple-200 pt-3 flex justify-between items-center text-[11px] font-mono-num">
-            <span class="text-purple-700 font-semibold">Balance: 0</span>
-            <span class="text-emerald-700 font-semibold">100% Pagado</span>
-          </div>
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    function openCouponModal(cuponId) {
-      const item = CURRENT_RECORDS.find(r => String(r.Cupon).trim() === String(cuponId).trim());
-      if (!item) return;
-
-      const isPhoto = String(item.Actividad || '').toLowerCase().includes('foto');
-      const badge = document.getElementById('modalPackageBadge');
-      
-      badge.innerText = isPhoto ? "Fotografía" : "Clear Boat";
-      document.getElementById('modalCouponTitle').innerText = `Cupón Oficial #${item.Cupon}`;
-      document.getElementById('modalCouponSubtitle').innerText = `${item.Servicio} • Operado el ${item.Día}`;
-
-      const body = document.getElementById('modalCouponBody');
-      body.innerHTML = '';
-
-      const fields = [
-        ["Actividad", item.Actividad],
-        ["Servicio", item.Servicio],
-        ["Cupón", item.Cupon],
-        ["Adultos", item.Adultos],
-        ["Niños", item.Niños || "0"],
-        ["Fecha Captura", item.Día],
-        ["Fecha Operación", item["Día de operación"]],
-        ["Proveedor", item.Provedor],
-        ["Costo Neto Unitario", `$${item["Costo Reporte neto por persona"]} USD`],
-        ["Total Reserva", `$${item["Costo Reporte neto por total de reserva"]} USD`],
-        ["Moneda", item.Moneda],
-        ["Tipo de Cambio", `$${item["Tipo de cambio"]} MXN`],
-        ["Depósito Realizado", `$${item.Deposito} USD`],
-        ["Balance Pendiente", `$${item.Balance} USD`],
-        ["Total Del Tour", `$${item["Total Del Tour"] || item.Total} USD`],
-        ["Locación Base", item.Locación]
+      // Para agregar otras pestañas del mismo libro, añade su gid:
+      // { name: "Hoja 2", url: `${PUB_BASE}?gid=TU_GID&single=true&output=tsv` }
+      const SHEET_TABS = [
+        { name: "Hoja 1", url: `${PUB_BASE}?output=tsv` }
       ];
 
-      fields.forEach(([label, val]) => {
-        const div = document.createElement('div');
-        div.className = "p-3 rounded-xl bg-neutral-50 hairline-border";
-        div.innerHTML = `<span class="text-[9px] uppercase tracking-widest text-neutral-400 block">${label}</span><span class="font-semibold text-neutral-800 mt-0.5 block">${val}</span>`;
-        body.appendChild(div);
-      });
+      const REFRESH_MS = 30000;
+      const DEFAULT_TC = 18;
 
-      const modal = document.getElementById('couponDetailModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+      const state = {
+        records: [],
+        payments: [],
+        colPSum: 0,
+        colPPositive: 0,
+        colPNegativeAbs: 0,
+        exchangeRate: DEFAULT_TC,
+        syncing: false,
+        timerId: null,
+        charts: { daily: null, demo: null, mix: null }
+      };
 
-    function closeCouponModal() {
-      const modal = document.getElementById('couponDetailModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+      // ============================================================
+      // UTILIDADES DE FORMATO Y PARSEO (SOPORTE US + LATINO $2.355,00)
+      // ============================================================
+      const normKey = (s) => String(s || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
 
-    window.addEventListener('click', (e) => {
-      const modal = document.getElementById('couponDetailModal');
-      if (e.target === modal) closeCouponModal();
+      function parseNumberStrict(raw) {
+        if (typeof raw === "number") return Number.isFinite(raw) ? raw : null;
+        let text = String(raw || "").trim();
+        if (!text || text.includes("/")) return null;
+        text = text.replace(/\b(USD|MXN)\b/gi, "").replace(/\$/g, "").replace(/\s+/g, "");
+        if (!text || /[a-zA-Z]/.test(text)) return null;
 
-      const drawer = document.getElementById('mobileDrawer');
-      const btn = document.getElementById('mobileMenuBtn');
-      if (!drawer.classList.contains('hidden') && !drawer.contains(e.target) && !btn.contains(e.target)) {
-        closeMobileMenu();
-      }
-    });
+        let negative = false;
+        if (text.startsWith("-")) {
+          negative = true;
+          text = text.slice(1);
+        } else if (text.endsWith("-")) {
+          negative = true;
+          text = text.slice(0, -1);
+        }
 
-    function toggleMobileMenu(e) {
-      if (e) e.stopPropagation();
-      document.getElementById('mobileDrawer').classList.toggle('hidden');
-    }
-    function closeMobileMenu() {
-      document.getElementById('mobileDrawer').classList.add('hidden');
-    }
+        const hasDot = text.includes(".");
+        const hasComma = text.includes(",");
 
-    window.addEventListener('scroll', () => {
-      const btn = document.getElementById('backToTopBtn');
-      if (window.scrollY > 220) {
-        btn.classList.remove('hidden');
-        btn.classList.add('flex');
-      } else {
-        btn.classList.add('hidden');
-        btn.classList.remove('flex');
-      }
-    });
+        if (hasDot && hasComma) {
+          if (text.lastIndexOf(",") > text.lastIndexOf(".")) {
+            // Formato 2.355,00
+            text = text.replace(/\./g, "").replace(",", ".");
+          } else {
+            // Formato 2,355.00
+            text = text.replace(/,/g, "");
+          }
+        } else if (hasComma) {
+          // 500,00 -> decimal | 1,250 -> miles
+          if (/,\d{1,2}$/.test(text)) {
+            text = text.replace(",", ".");
+          } else {
+            text = text.replace(/,/g, "");
+          }
+        } else if (hasDot && (text.match(/\./g) || []).length > 1) {
+          text = text.replace(/\./g, "");
+        }
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function navigateTo(route) {
-      currentRoute = route;
-      const vResumen = document.getElementById('view-resumen');
-      const vCupones = document.getElementById('view-cupones');
-
-      const btnResumen = document.getElementById('desktop-nav-resumen');
-      const btnCupones = document.getElementById('desktop-nav-cupones');
-
-      if (route === 'resumen') {
-        vResumen.classList.remove('hidden');
-        vCupones.classList.add('hidden');
-        btnResumen.classList.add('bg-[#0A1926]', 'text-white');
-        btnResumen.classList.remove('text-neutral-500');
-        btnCupones.classList.remove('bg-[#0A1926]', 'text-white');
-        btnCupones.classList.add('text-neutral-500');
-      } else {
-        vResumen.classList.add('hidden');
-        vCupones.classList.remove('hidden');
-        btnCupones.classList.add('bg-[#0A1926]', 'text-white');
-        btnCupones.classList.remove('text-neutral-500');
-        btnResumen.classList.remove('bg-[#0A1926]', 'text-white');
-        btnResumen.classList.add('text-neutral-500');
+        const num = parseFloat(text);
+        if (!Number.isFinite(num)) return null;
+        return negative ? -num : num;
       }
 
-      closeMobileMenu();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      const parseMoney = (raw) => {
+        const v = parseNumberStrict(raw);
+        return v === null ? 0 : v;
+      };
 
-    function handleLoginSubmit(event) {
-      event.preventDefault();
-      const u = document.getElementById('userInput').value.trim().toLowerCase();
-      const p = document.getElementById('passInput').value.trim();
+      const parseIntSafe = (raw) => {
+        const v = parseNumberStrict(raw);
+        return v !== null && v > 0 ? Math.round(v) : 0;
+      };
 
-      if (u === 'clearboat-admin' && p === 'Clearboat2026') {
-        sessionStorage.setItem('clm_auth', 'true');
-        unlockApp();
-      } else {
-        document.getElementById('loginErrorMsg').classList.remove('hidden');
+      const fmtUSD = (n) => {
+        const val = Number(n || 0);
+        const sign = val < 0 ? "-" : "";
+        return `${sign}$${Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      };
+
+      const fmtMXN = (n) => {
+        const val = Number(n || 0) * state.exchangeRate;
+        const sign = val < 0 ? "-" : "";
+        return `${sign}$${Math.abs(val).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      };
+
+      function isPhotoRecord(rec) {
+        const probe = normKey(`${rec.actividad} ${rec.servicio} ${rec.proveedor}`);
+        return probe.includes("foto");
       }
-    }
 
-    function unlockApp() {
-      const gate = document.getElementById('loginGatekeeper');
-      gate.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => gate.classList.add('hidden'), 400);
-      renderAllDashboard();
-      syncFromGoogleSheet(true);
-    }
-
-    function checkAuthOnLoad() {
-      if (sessionStorage.getItem('clm_auth') === 'true') {
-        unlockApp();
+      function isCanceledRecord(rec) {
+        const probe = normKey(`${rec.actividad} ${rec.locacion}`);
+        return probe.includes("cancel");
       }
-    }
 
-    function handleLogout() {
-      sessionStorage.removeItem('clm_auth');
-      window.location.reload();
-    }
+      // ============================================================
+      // PARSEADOR DE TSV — COLUMNA P COMO FUENTE ÚNICA DEL SALDO
+      // ============================================================
+      function parseTSVDocument(tsvText, tabName) {
+        const rawLines = tsvText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+        const nonEmptyLines = rawLines.filter(line => line.trim().length > 0);
+        if (nonEmptyLines.length < 2) {
+          return { records: [], inlinePayments: [], bottomPayments: [], colPSum: 0, colPPositive: 0, colPNegativeAbs: 0 };
+        }
 
-    function togglePasswordVisibility() {
-      const p = document.getElementById('passInput');
-      p.type = p.type === 'password' ? 'text' : 'password';
-    }
+        let headerIdx = 0;
+        for (let i = 0; i < Math.min(10, nonEmptyLines.length); i++) {
+          const joined = normKey(nonEmptyLines[i]);
+          if (joined.includes("actividad") || joined.includes("cupon") || joined.includes("total del tour")) {
+            headerIdx = i;
+            break;
+          }
+        }
 
-    let chartDaily = null;
-    let chartDemo = null;
-    let chartShare = null;
+        const headerCols = nonEmptyLines[headerIdx].split("\t").map(c => normKey(c));
+        const findCol = (patterns, fallbackIdx) => {
+          for (const p of patterns) {
+            const idx = headerCols.findIndex(h => h === p || h.includes(p));
+            if (idx !== -1) return idx;
+          }
+          return fallbackIdx;
+        };
 
-    function updateCharts(records, adultos, ninos, clearboatTotal, photoTotal) {
-      const textColor = '#4A5568';
-      const gridColor = 'rgba(0,0,0,0.06)';
+        // Índices actualizados a la estructura A..Q (Columna P = índice 15)
+        const idxMap = {
+          actividad: findCol(["actividad"], 0),
+          cupon: findCol(["cupon"], 1),
+          servicio: findCol(["servicio"], 2),
+          adultos: findCol(["adultos", "adulto"], 3),
+          ninos: findCol(["ninos", "nino", "menores"], 4),
+          dia: findCol(["dia"], 5),
+          diaOp: findCol(["dia de operacion", "operacion"], 6),
+          proveedor: findCol(["provedor", "proveedor"], 7),
+          costoAdulto: findCol(["por adulto", "por persona"], 8),
+          costoNino: findCol(["por nino"], 9),
+          costoTotal: findCol(["total de reserva"], 10),
+          moneda: findCol(["moneda"], 11),
+          tc: findCol(["tipo de cambio"], 12),
+          deposito: findCol(["deposito"], 13),
+          balance: findCol(["balance"], 14),
+          totalTourColP: findCol(["total del tour"], 15),
+          locacion: findCol(["locacion", "ubicacion"], 16)
+        };
 
-      const datesMap = {};
-      records.forEach(r => {
-        const d = r["Día de operación"] || r.Día;
-        if (!datesMap[d]) datesMap[d] = { boat: 0, photo: 0 };
-        const isPhoto = String(r.Actividad || '').toLowerCase().includes('foto');
-        const tot = numVal(r["Total Del Tour"] || r.Total || r["Costo Reporte neto por total de reserva"]);
-        if (isPhoto) datesMap[d].photo += tot;
-        else datesMap[d].boat += tot;
-      });
+        const records = [];
+        const inlinePayments = [];
+        const bottomPayments = [];
+        let colPSum = 0;
+        let colPPositive = 0;
+        let colPNegativeAbs = 0;
+        let inBottomPayments = false;
 
-      const labels = Object.keys(datesMap);
-      const dataBoat = labels.map(l => datesMap[l].boat);
-      const dataPhoto = labels.map(l => datesMap[l].photo);
+        for (let i = headerIdx + 1; i < nonEmptyLines.length; i++) {
+          const cols = nonEmptyLines[i].split("\t").map(c => c.trim());
+          const colA = normKey(cols[0] || "");
+          const colB = normKey(cols[1] || "");
+          const colC = normKey(cols[2] || "");
+          const joined = normKey(cols.join(" "));
 
-      const ctxDaily = document.getElementById('chartDailyBilling')?.getContext('2d');
-      if (ctxDaily) {
-        if (chartDaily) {
-          chartDaily.data.labels = labels;
-          chartDaily.data.datasets[0].data = dataBoat;
-          chartDaily.data.datasets[1].data = dataPhoto;
-          chartDaily.update();
+          // Inicio de la tabla inferior "Pagos | Día | Pago" o "Cuadro de Pagos"
+          if (
+            joined.includes("cuadro de pagos") ||
+            (colA === "pagos" && (colB.includes("dia") || colC.includes("pago")))
+          ) {
+            inBottomPayments = true;
+            continue;
+          }
+
+          if (inBottomPayments) {
+            if (colA.includes("total de pagos") || colA.includes("total pendiente") || colA.includes("saldo pendiente")) {
+              continue;
+            }
+            const fecha = cols[1] || "";
+            const monto = parseMoney(cols[2]);
+            if (monto !== 0) {
+              bottomPayments.push({
+                label: `Pago ${bottomPayments.length + 1}`,
+                fecha,
+                amount: Math.abs(monto)
+              });
+            }
+            continue;
+          }
+
+          const actividad = cols[idxMap.actividad] || "";
+          const cupon = cols[idxMap.cupon] || "";
+          const servicio = cols[idxMap.servicio] || "";
+          const dia = cols[idxMap.dia] || "";
+          const diaOp = cols[idxMap.diaOp] || "";
+          const proveedor = cols[idxMap.proveedor] || "";
+
+          // Omitir filas vacías y la fila de suma final de la tabla (ej. fila 73 con Adultos=143 y Col P=-23 pero A, B, C, F vacíos)
+          if (!actividad && !cupon && !servicio && !dia) {
+            continue;
+          }
+
+          const firstText = normKey(actividad || servicio);
+          if (firstText === "total" || firstText.startsWith("suma") || firstText.startsWith("subtotal")) {
+            continue;
+          }
+
+          // Lectura estricta de la Columna P (sin reemplazar 0 por el depósito)
+          const rawColP = cols[idxMap.totalTourColP];
+          const parsedColP = parseNumberStrict(rawColP);
+          const colPVal = parsedColP !== null ? parsedColP : 0;
+
+          const isPagoRow =
+            normKey(actividad) === "pago" ||
+            normKey(servicio) === "pago" ||
+            normKey(proveedor) === "pago";
+
+          // Acumular toda la Columna P en el saldo neto
+          colPSum += colPVal;
+          if (colPVal >= 0) {
+            colPPositive += colPVal;
+          } else {
+            colPNegativeAbs += Math.abs(colPVal);
+          }
+
+          if (isPagoRow) {
+            const pagoAmount = colPVal < 0 ? Math.abs(colPVal) : Math.abs(parseMoney(cols[idxMap.deposito]));
+            if (pagoAmount > 0) {
+              inlinePayments.push({
+                label: `Pago ${inlinePayments.length + 1}`,
+                fecha: diaOp || dia,
+                amount: pagoAmount
+              });
+            }
+            continue;
+          }
+
+          const tcVal = parseMoney(cols[idxMap.tc]);
+          if (tcVal > 0) state.exchangeRate = tcVal;
+
+          records.push({
+            hoja: tabName,
+            actividad: actividad || servicio || "Clear Boat",
+            cupon: cupon || `S/F-${i}`,
+            servicio: servicio || actividad || "Clear Boat",
+            adultos: parseIntSafe(cols[idxMap.adultos]),
+            ninos: parseIntSafe(cols[idxMap.ninos]),
+            dia: dia || diaOp || "S/F",
+            diaOperacion: diaOp || dia || "S/F",
+            proveedor: proveedor || (normKey(actividad).includes("foto") ? "Fotografía" : "Enva Tours"),
+            costoAdulto: parseMoney(cols[idxMap.costoAdulto]),
+            costoNino: parseMoney(cols[idxMap.costoNino]),
+            costoTotal: parseMoney(cols[idxMap.costoTotal]),
+            moneda: cols[idxMap.moneda] || "USD",
+            tc: tcVal || DEFAULT_TC,
+            deposito: parseMoney(cols[idxMap.deposito]),
+            balance: parseMoney(cols[idxMap.balance]),
+            totalTour: colPVal,
+            locacion: cols[idxMap.locacion] || "Lighthouse"
+          });
+        }
+
+        return { records, inlinePayments, bottomPayments, colPSum, colPPositive, colPNegativeAbs };
+      }
+
+      // ============================================================
+      // MOTOR DE SINCRONIZACIÓN EN VIVO (GET SIMPLE)
+      // ============================================================
+      async function fetchLiveSheets(manual = false) {
+        if (state.syncing) return;
+        state.syncing = true;
+
+        const btn = document.getElementById("manualSyncBtn");
+        const icon = document.getElementById("syncIcon");
+        const label = document.getElementById("syncBtnLabel");
+        const meta = document.getElementById("syncMetaText");
+
+        if (manual) {
+          btn.disabled = true;
+          icon.classList.add("animate-spin");
+          label.textContent = "Actualizando...";
+        }
+
+        try {
+          const stamp = Date.now();
+          const tasks = SHEET_TABS.map(tab => {
+            const sep = tab.url.includes("?") ? "&" : "?";
+            return fetch(`${tab.url}${sep}_t=${stamp}`, { method: "GET", mode: "cors" })
+              .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.text();
+              })
+              .then(txt => parseTSVDocument(txt, tab.name));
+          });
+
+          const settled = await Promise.allSettled(tasks);
+          let allRecords = [];
+          let allInlinePayments = [];
+          let allBottomPayments = [];
+          let totalColPSum = 0;
+          let totalColPPos = 0;
+          let totalColPNegAbs = 0;
+          let okCount = 0;
+
+          settled.forEach(item => {
+            if (item.status === "fulfilled" && item.value) {
+              okCount++;
+              allRecords = allRecords.concat(item.value.records);
+              allInlinePayments = allInlinePayments.concat(item.value.inlinePayments);
+              allBottomPayments = allBottomPayments.concat(item.value.bottomPayments);
+              totalColPSum += item.value.colPSum;
+              totalColPPos += item.value.colPPositive;
+              totalColPNegAbs += item.value.colPNegativeAbs;
+            }
+          });
+
+          if (okCount === 0) {
+            throw new Error("No se pudo conectar al enlace TSV publicado");
+          }
+
+          state.records = allRecords;
+          state.payments = allInlinePayments.length > 0 ? allInlinePayments : allBottomPayments;
+          state.colPPositive = totalColPPos;
+
+          // Si los pagos viven en Columna P como negativos, la suma de toda la Columna P ya es el Total Pendiente
+          if (totalColPNegAbs > 0) {
+            state.colPNegativeAbs = totalColPNegAbs;
+            state.colPSum = totalColPSum;
+          } else {
+            const fallbackPaid = allBottomPayments.reduce((s, p) => s + p.amount, 0);
+            state.colPNegativeAbs = fallbackPaid;
+            state.colPSum = totalColPPos - fallbackPaid;
+          }
+
+          renderInterface();
+
+          const nowStr = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          meta.textContent = `Sincronizado (${state.records.length} cupones, ${state.payments.length} pagos) • Última lectura: ${nowStr}`;
+
+          if (manual) {
+            label.textContent = "Actualizado";
+            setTimeout(() => {
+              label.textContent = "Actualizar Datos";
+              icon.classList.remove("animate-spin");
+              btn.disabled = false;
+            }, 1400);
+          }
+        } catch (err) {
+          console.error("Error al sincronizar Google Sheets:", err);
+          meta.textContent = `Error al conectar (${err.message}). Verifica la publicación en la web.`;
+          if (manual) {
+            label.textContent = "Reintentar";
+            icon.classList.remove("animate-spin");
+            btn.disabled = false;
+          }
+        } finally {
+          state.syncing = false;
+        }
+      }
+
+      function enableAutoRefresh() {
+        if (state.timerId) clearInterval(state.timerId);
+        state.timerId = setInterval(() => {
+          if (document.visibilityState === "visible" && sessionStorage.getItem("clm_session") === "ok") {
+            fetchLiveSheets(false);
+          }
+        }, REFRESH_MS);
+      }
+
+      // ============================================================
+      // RENDERIZADO DE INTERFAZ Y GRÁFICAS
+      // ============================================================
+      function renderInterface() {
+        const activeRecords = state.records.filter(r => !isCanceledRecord(r));
+        const boatList = state.records.filter(r => !isPhotoRecord(r));
+        const activeBoatList = boatList.filter(r => !isCanceledRecord(r));
+        const photoList = state.records.filter(r => isPhotoRecord(r) && !isCanceledRecord(r));
+
+        const totalAdults = activeRecords.reduce((s, r) => s + r.adultos, 0);
+        const totalKids = activeRecords.reduce((s, r) => s + r.ninos, 0);
+        const totalPax = totalAdults + totalKids;
+
+        const boatTotal = boatList.reduce((s, r) => s + r.totalTour, 0);
+        const boatAdults = activeBoatList.reduce((s, r) => s + r.adultos, 0);
+        const boatKids = activeBoatList.reduce((s, r) => s + r.ninos, 0);
+        const boatDep = activeBoatList.reduce((s, r) => s + r.deposito, 0);
+
+        const photoTotal = photoList.reduce((s, r) => s + r.totalTour, 0);
+        const photoPax = photoList.reduce((s, r) => s + r.adultos + r.ninos, 0);
+
+        // Saldo Pendiente = Suma total de toda la Columna P
+        const saldoPendiente = state.colPSum;
+
+        // Recuadro 01
+        const outSaldo = document.getElementById("outSaldoUSD");
+        const statusLine = document.getElementById("saldoStatusLine");
+        const statusTag = document.getElementById("saldoStatusTag");
+
+        outSaldo.textContent = fmtUSD(saldoPendiente);
+        if (saldoPendiente < 0) {
+          outSaldo.className = "text-3xl lg:text-4xl font-light font-data text-emerald-400";
+          statusLine.className = "w-2.5 h-[2px] bg-emerald-400";
+          statusTag.textContent = "Saldo a Favor";
+        } else if (saldoPendiente === 0) {
+          outSaldo.className = "text-3xl lg:text-4xl font-light font-data text-emerald-400";
+          statusLine.className = "w-2.5 h-[2px] bg-emerald-400";
+          statusTag.textContent = "Liquidado";
         } else {
-          chartDaily = new Chart(ctxDaily, {
-            type: 'bar',
+          outSaldo.className = "text-3xl lg:text-4xl font-light font-data text-amber-300";
+          statusLine.className = "w-2.5 h-[2px] bg-amber-400";
+          statusTag.textContent = "Por Liquidar";
+        }
+
+        document.getElementById("outSaldoMXN").textContent = `Equivalente: ${fmtMXN(saldoPendiente)} (TC: $${state.exchangeRate.toFixed(2)})`;
+        document.getElementById("outTotalTour").textContent = `${fmtUSD(state.colPPositive)} USD`;
+        document.getElementById("outTotalPagos").textContent = `-${fmtUSD(state.colPNegativeAbs)} USD`;
+        document.getElementById("outGlobalPax").textContent = `Aforo Global: ${totalPax} PAX`;
+
+        // Recuadro 02 (Clear Boat)
+        document.getElementById("outBoatCount").textContent = `${activeBoatList.length} ${activeBoatList.length === 1 ? "Cupón" : "Cupones"}`;
+        document.getElementById("outBoatUSD").textContent = fmtUSD(boatTotal);
+        document.getElementById("outBoatMXN").textContent = `Equivalente: ${fmtMXN(boatTotal)}`;
+        document.getElementById("outBoatPax").textContent = `${boatAdults + boatKids} PAX (${boatAdults}A / ${boatKids}N)`;
+
+        // Recuadro 03 (Fotografía)
+        document.getElementById("outPhotoCount").textContent = `${photoList.length} ${photoList.length === 1 ? "Cupón" : "Cupones"}`;
+        document.getElementById("outPhotoUSD").textContent = fmtUSD(photoTotal);
+        document.getElementById("outPhotoMXN").textContent = `Equivalente: ${fmtMXN(photoTotal)}`;
+        document.getElementById("outPhotoFolios").textContent = photoList.length ? photoList.slice(-3).map(p => `#${p.cupon}`).join(", ") : "--";
+        document.getElementById("outPhotoPax").textContent = `${photoPax} PAX`;
+
+        // Barra de pagos (solo lectura)
+        const payBar = document.getElementById("paymentsBar");
+        payBar.innerHTML = "";
+        state.payments.forEach(p => {
+          const el = document.createElement("div");
+          el.className = "flex items-center gap-2 px-3 py-1.5 rounded-xl b-hairline bg-[#FAF9F5] text-[10px] font-data text-neutral-600";
+          el.innerHTML = `<span class="w-2 h-[2px] bg-neutral-400"></span><span>${p.label}${p.fecha ? ` (${p.fecha})` : ""}: ${fmtUSD(p.amount)} USD</span>`;
+          payBar.appendChild(el);
+        });
+        const totalPayEl = document.createElement("div");
+        totalPayEl.className = "flex items-center gap-2 px-3 py-1.5 rounded-xl b-hairline bg-[#0A1926] text-[10px] font-data uppercase tracking-wider text-white";
+        totalPayEl.innerHTML = `<span class="w-2 h-[2px] bg-emerald-400"></span><span>Total Pagado: ${fmtUSD(state.colPNegativeAbs)} USD</span>`;
+        payBar.appendChild(totalPayEl);
+
+        // Tabla de Liquidación agrupada por fecha y servicio
+        const groups = [];
+        const groupIndex = new Map();
+        activeRecords.forEach(rec => {
+          const photo = isPhotoRecord(rec);
+          const key = `${rec.diaOperacion}__${photo ? "PHOTO" : "BOAT"}`;
+          if (!groupIndex.has(key)) {
+            const g = { fecha: rec.diaOperacion, isPhoto: photo, cupones: [], adultos: 0, ninos: 0, usd: 0 };
+            groupIndex.set(key, g);
+            groups.push(g);
+          }
+          const g = groupIndex.get(key);
+          g.cupones.push(`#${rec.cupon}`);
+          g.adultos += rec.adultos;
+          g.ninos += rec.ninos;
+          g.usd += rec.totalTour;
+        });
+
+        document.getElementById("outGlobalDays").textContent = `${groups.length} Jornadas`;
+
+        const settleTbody = document.getElementById("settlementRows");
+        settleTbody.innerHTML = "";
+        let runningSum = 0;
+
+        groups.forEach(g => {
+          runningSum += g.usd;
+          const covered = runningSum <= state.colPNegativeAbs + 0.01;
+          const tr = document.createElement("tr");
+          tr.className = g.isPhoto
+            ? "hover:bg-neutral-50 transition border-l-2 border-[#6B21A8]"
+            : "hover:bg-neutral-50 transition";
+
+          const paxLabel = g.ninos > 0 ? `${g.adultos + g.ninos} (${g.adultos}A + ${g.ninos}N)` : `${g.adultos + g.ninos}`;
+          const serviceHtml = g.isPhoto
+            ? `<span class="inline-flex items-center gap-1.5 font-medium text-[#6B21A8]"><span class="w-2 h-[2px] bg-[#6B21A8]"></span>Fotografía</span>`
+            : `<span class="inline-flex items-center gap-1.5 font-medium text-[#0369A1]"><span class="w-2 h-[2px] bg-[#0369A1]"></span>Clear Boat</span>`;
+          const statusHtml = covered
+            ? `<span class="text-[10px] uppercase tracking-wider text-emerald-700 font-medium">Liquidado</span>`
+            : `<span class="text-[10px] uppercase tracking-wider text-amber-700 font-medium">Pendiente</span>`;
+
+          tr.innerHTML = `
+            <td class="px-4 py-3 font-medium text-[#0A1926]">${g.fecha}</td>
+            <td class="px-4 py-3">${serviceHtml}</td>
+            <td class="px-4 py-3 text-neutral-700">${g.cupones.join(", ")}</td>
+            <td class="px-4 py-3 text-center font-medium">${paxLabel}</td>
+            <td class="px-4 py-3 text-right font-medium text-[#0A1926]">${fmtUSD(g.usd)}</td>
+            <td class="px-4 py-3 text-right text-neutral-500">${fmtMXN(g.usd)}</td>
+            <td class="px-4 py-3 text-center">${statusHtml}</td>
+          `;
+          settleTbody.appendChild(tr);
+        });
+
+        document.getElementById("footSettlementPax").textContent = totalPax;
+        document.getElementById("footSettlementUSD").textContent = `${fmtUSD(state.colPPositive)} USD`;
+        document.getElementById("footSettlementMXN").textContent = `${fmtMXN(state.colPPositive)} MXN`;
+        const footSaldoEl = document.getElementById("footSettlementSaldo");
+        footSaldoEl.textContent = `Col. P: ${fmtUSD(saldoPendiente)} USD`;
+        footSaldoEl.className = saldoPendiente <= 0 ? "px-4 py-3 text-center text-emerald-700" : "px-4 py-3 text-center text-amber-700";
+
+        // Vista 02: Cupones Separados
+        document.getElementById("outRecordsCount").textContent = `${activeRecords.length} activos (${state.records.length} filas)`;
+        document.getElementById("subBoatHeader").textContent = `Subtotal: ${fmtUSD(boatTotal)} USD`;
+        document.getElementById("subPhotoHeader").textContent = `${photoList.length} ${photoList.length === 1 ? "Servicio" : "Servicios"}`;
+
+        const boatTbody = document.getElementById("boatTableRows");
+        boatTbody.innerHTML = "";
+        boatList.forEach(item => {
+          const canceled = isCanceledRecord(item);
+          const tr = document.createElement("tr");
+          tr.className = canceled
+            ? "bg-neutral-50/70 text-neutral-400 hover:bg-neutral-100/70 transition cursor-pointer"
+            : "hover:bg-[#FAF9F5] transition cursor-pointer";
+          tr.addEventListener("click", () => openDetailModal(item));
+          tr.innerHTML = `
+            <td class="px-3 py-3 font-semibold ${canceled ? "line-through text-neutral-400" : "text-[#0369A1]"}">#${item.cupon}</td>
+            <td class="px-3 py-3 text-neutral-600">${item.dia}${canceled ? " (Cancelado)" : ""}</td>
+            <td class="px-3 py-3 text-center">${canceled ? "--" : item.adultos}</td>
+            <td class="px-3 py-3 text-center text-neutral-400">${canceled ? "--" : (item.ninos || "--")}</td>
+            <td class="px-3 py-3 text-right ${canceled ? "text-neutral-400" : "text-emerald-700"}">${fmtUSD(item.deposito)}</td>
+            <td class="px-3 py-3 text-right font-medium ${canceled ? "text-neutral-400" : "text-[#0A1926]"}">${fmtUSD(item.totalTour)}</td>
+            <td class="px-3 py-3 text-center text-neutral-400 hover:text-black">Ver</td>
+          `;
+          boatTbody.appendChild(tr);
+        });
+
+        document.getElementById("footBoatAdults").textContent = boatAdults;
+        document.getElementById("footBoatKids").textContent = boatKids;
+        document.getElementById("footBoatDep").textContent = fmtUSD(boatDep);
+        document.getElementById("footBoatTotal").textContent = `${fmtUSD(boatTotal)} USD`;
+        document.getElementById("footBoatCount").textContent = `${activeBoatList.length}`;
+
+        const photoBox = document.getElementById("photoCardList");
+        photoBox.innerHTML = "";
+        if (photoList.length === 0) {
+          photoBox.innerHTML = `<div class="p-4 rounded-2xl bg-[#FAF9F5] b-hairline text-xs font-data text-neutral-400">Sin registros de fotografía en la hoja.</div>`;
+        } else {
+          photoList.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "p-5 rounded-2xl bg-[#FAF9F5] b-hairline border-l-2 border-l-[#6B21A8] cursor-pointer hover:border-[#6B21A8] transition space-y-3";
+            card.addEventListener("click", () => openDetailModal(item));
+            card.innerHTML = `
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-[9px] font-data uppercase tracking-widest text-[#6B21A8] font-semibold block">Folio Fotografía</span>
+                  <span class="text-lg font-bold font-data text-[#0A1926]">Cupón #${item.cupon}</span>
+                </div>
+                <span class="text-[10px] font-data uppercase tracking-wider text-neutral-500">Ficha</span>
+              </div>
+              <div class="space-y-1.5 text-xs font-data">
+                <div class="flex justify-between text-neutral-500"><span>Fecha</span><span class="text-[#0A1926] font-medium">${item.dia}</span></div>
+                <div class="flex justify-between text-neutral-500"><span>PAX</span><span class="text-[#0A1926] font-medium">${item.adultos + item.ninos}</span></div>
+                <div class="flex justify-between text-neutral-500"><span>Total Col. P</span><span class="text-[#6B21A8] font-semibold">${fmtUSD(item.totalTour)}</span></div>
+                <div class="flex justify-between text-neutral-500"><span>Equivalente MXN</span><span class="text-[#0A1926] font-medium">${fmtMXN(item.totalTour)}</span></div>
+              </div>
+            `;
+            photoBox.appendChild(card);
+          });
+        }
+
+        renderCharts(activeRecords, totalAdults, totalKids, boatTotal, photoTotal);
+      }
+
+      function renderCharts(activeRecords, adults, kids, boatTotal, photoTotal) {
+        const inkMuted = "#52525B";
+        const gridStroke = "rgba(17, 22, 29, 0.06)";
+
+        const byDate = new Map();
+        activeRecords.forEach(r => {
+          const d = r.diaOperacion;
+          if (!byDate.has(d)) byDate.set(d, { boat: 0, photo: 0 });
+          const bucket = byDate.get(d);
+          if (isPhotoRecord(r)) bucket.photo += r.totalTour;
+          else bucket.boat += r.totalTour;
+        });
+
+        const labels = Array.from(byDate.keys());
+        const boatSeries = labels.map(k => byDate.get(k).boat);
+        const photoSeries = labels.map(k => byDate.get(k).photo);
+
+        const ctxDaily = document.getElementById("canvasDaily").getContext("2d");
+        if (state.charts.daily) {
+          state.charts.daily.data.labels = labels;
+          state.charts.daily.data.datasets[0].data = boatSeries;
+          state.charts.daily.data.datasets[1].data = photoSeries;
+          state.charts.daily.update();
+        } else {
+          state.charts.daily = new Chart(ctxDaily, {
+            type: "bar",
             data: {
-              labels: labels,
+              labels,
               datasets: [
-                { label: 'Clear Boat (USD)', data: dataBoat, backgroundColor: '#0284C7', borderRadius: 4 },
-                { label: 'Fotografía (USD)', data: dataPhoto, backgroundColor: '#9333EA', borderRadius: 4 }
+                { label: "Clear Boat (USD)", data: boatSeries, backgroundColor: "#0369A1", borderRadius: 4 },
+                { label: "Fotografía (USD)", data: photoSeries, backgroundColor: "#6B21A8", borderRadius: 4 }
               ]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
               scales: {
-                x: { stacked: true, grid: { display: false }, ticks: { color: textColor, font: { family: 'JetBrains Mono', size: 10 } } },
-                y: { stacked: true, grid: { color: gridColor }, ticks: { color: textColor, font: { family: 'JetBrains Mono', size: 10 } } }
+                x: { stacked: true, grid: { display: false }, ticks: { color: inkMuted, font: { family: "JetBrains Mono", size: 10 } } },
+                y: { stacked: true, grid: { color: gridStroke }, ticks: { color: inkMuted, font: { family: "JetBrains Mono", size: 10 } } }
               },
               plugins: {
-                legend: { labels: { color: textColor, font: { family: 'JetBrains Mono', size: 11 } } }
+                legend: { labels: { color: inkMuted, font: { family: "JetBrains Mono", size: 11 } } }
               }
             }
           });
         }
-      }
 
-      const totalPax = adultos + ninos;
-      const pctAdultos = totalPax > 0 ? Math.round((adultos / totalPax) * 100) : 0;
-      const pctNinos = totalPax > 0 ? Math.round((ninos / totalPax) * 100) : 0;
+        const paxSum = adults + kids;
+        const aPct = paxSum ? Math.round((adults / paxSum) * 100) : 0;
+        const kPct = paxSum ? Math.round((kids / paxSum) * 100) : 0;
+        document.getElementById("labelDemoTotal").textContent = `${paxSum} PAX`;
+        document.getElementById("labelAdultsPct").textContent = `Adultos (${aPct}%)`;
+        document.getElementById("labelAdultsNum").textContent = `${adults} PAX`;
+        document.getElementById("labelKidsPct").textContent = `Niños (${kPct}%)`;
+        document.getElementById("labelKidsNum").textContent = `${kids} PAX`;
 
-      document.getElementById('chartDemoSubtitle').innerText = `${totalPax} PAX`;
-      document.getElementById('chartLabelAdultos').innerText = `Adultos (${pctAdultos}%)`;
-      document.getElementById('chartPaxAdultos').innerText = `${adultos} PAX`;
-      document.getElementById('chartLabelNinos').innerText = `Niños (${pctNinos}%)`;
-      document.getElementById('chartPaxNinos').innerText = `${ninos} PAX`;
-
-      const ctxDemo = document.getElementById('chartDemographics')?.getContext('2d');
-      if (ctxDemo) {
-        if (chartDemo) {
-          chartDemo.data.datasets[0].data = [adultos, ninos];
-          chartDemo.update();
+        const ctxDemo = document.getElementById("canvasDemo").getContext("2d");
+        if (state.charts.demo) {
+          state.charts.demo.data.datasets[0].data = [adults, kids];
+          state.charts.demo.update();
         } else {
-          chartDemo = new Chart(ctxDemo, {
-            type: 'doughnut',
+          state.charts.demo = new Chart(ctxDemo, {
+            type: "doughnut",
             data: {
-              labels: ['Adultos', 'Niños'],
-              datasets: [{
-                data: [adultos, ninos],
-                backgroundColor: ['#0A1926', '#D97706'],
-                borderWidth: 0
-              }]
+              labels: ["Adultos", "Niños"],
+              datasets: [{ data: [adults, kids], backgroundColor: ["#0A1926", "#D97706"], borderWidth: 0 }]
             },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              cutout: '72%',
-              plugins: { legend: { display: false } }
-            }
+            options: { responsive: true, maintainAspectRatio: false, cutout: "72%", plugins: { legend: { display: false } } }
+          });
+        }
+
+        document.getElementById("labelMixBoat").textContent = fmtUSD(boatTotal);
+        document.getElementById("labelMixPhoto").textContent = fmtUSD(photoTotal);
+
+        const ctxMix = document.getElementById("canvasMix").getContext("2d");
+        if (state.charts.mix) {
+          state.charts.mix.data.datasets[0].data = [boatTotal, photoTotal];
+          state.charts.mix.update();
+        } else {
+          state.charts.mix = new Chart(ctxMix, {
+            type: "doughnut",
+            data: {
+              labels: ["Clear Boat", "Fotografía"],
+              datasets: [{ data: [boatTotal, photoTotal], backgroundColor: ["#0369A1", "#6B21A8"], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: "72%", plugins: { legend: { display: false } } }
           });
         }
       }
 
-      document.getElementById('chartValClearboat').innerText = formatUSD(clearboatTotal);
-      document.getElementById('chartValPhoto').innerText = formatUSD(photoTotal);
+      // ============================================================
+      // MODAL, NAVEGACIÓN Y CIERRE AL VACÍO
+      // ============================================================
+      function openDetailModal(item) {
+        const photo = isPhotoRecord(item);
+        const canceled = isCanceledRecord(item);
+        document.getElementById("modalAccentBar").style.backgroundColor = canceled ? "#71717A" : (photo ? "#6B21A8" : "#0369A1");
+        document.getElementById("modalServiceTag").textContent = canceled ? "Cancelado" : (photo ? "Fotografía" : "Clear Boat");
+        document.getElementById("modalHeading").textContent = `Cupón #${item.cupon}`;
+        document.getElementById("modalSubheading").textContent = `${item.servicio} • Operado el ${item.diaOperacion}`;
 
-      const ctxShare = document.getElementById('chartPackageShare')?.getContext('2d');
-      if (ctxShare) {
-        if (chartShare) {
-          chartShare.data.datasets[0].data = [clearboatTotal, photoTotal];
-          chartShare.update();
-        } else {
-          chartShare = new Chart(ctxShare, {
-            type: 'doughnut',
-            data: {
-              labels: ['Clear Boat', 'Fotografía'],
-              datasets: [{
-                data: [clearboatTotal, photoTotal],
-                backgroundColor: ['#0284C7', '#9333EA'],
-                borderWidth: 0
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              cutout: '72%',
-              plugins: { legend: { display: false } }
-            }
-          });
-        }
+        const rows = [
+          ["Actividad", item.actividad],
+          ["Servicio", item.servicio],
+          ["Cupón", item.cupon],
+          ["Adultos", item.adultos],
+          ["Niños", item.ninos],
+          ["Fecha Captura", item.dia],
+          ["Fecha Operación", item.diaOperacion],
+          ["Proveedor", item.proveedor],
+          ["Costo Adulto", `${fmtUSD(item.costoAdulto)} ${item.moneda}`],
+          ["Costo Niño", `${fmtUSD(item.costoNino)} ${item.moneda}`],
+          ["Costo Reserva", `${fmtUSD(item.costoTotal)} ${item.moneda}`],
+          ["Moneda", item.moneda],
+          ["Tipo de Cambio", `$${item.tc.toFixed(2)} MXN`],
+          ["Depósito", `${fmtUSD(item.deposito)} ${item.moneda}`],
+          ["Balance", `${fmtUSD(item.balance)} ${item.moneda}`],
+          ["Total Del Tour (Col. P)", `${fmtUSD(item.totalTour)} ${item.moneda}`],
+          ["Locación", item.locacion]
+        ];
+
+        const grid = document.getElementById("modalGrid");
+        grid.innerHTML = "";
+        rows.forEach(([k, v]) => {
+          const box = document.createElement("div");
+          box.className = "p-3 rounded-xl bg-[#FAF9F5] b-hairline";
+          box.innerHTML = `<span class="text-[9px] uppercase tracking-widest text-neutral-400 block">${k}</span><span class="font-semibold text-[#0A1926] mt-0.5 block">${v}</span>`;
+          grid.appendChild(box);
+        });
+
+        const modal = document.getElementById("detailModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
       }
-    }
 
-    window.addEventListener('DOMContentLoaded', checkAuthOnLoad);
+      function closeDetailModal() {
+        const modal = document.getElementById("detailModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function closeMobileMenu() {
+        document.getElementById("mobileMenuPanel").classList.add("hidden");
+      }
+
+      function switchView(route) {
+        const sResumen = document.getElementById("sectionResumen");
+        const sCupones = document.getElementById("sectionCupones");
+        const navR = document.getElementById("navDesktopResumen");
+        const navC = document.getElementById("navDesktopCupones");
+
+        const isResumen = route !== "cupones";
+        sResumen.classList.toggle("hidden", !isResumen);
+        sCupones.classList.toggle("hidden", isResumen);
+
+        navR.className = isResumen
+          ? "px-4 py-1.5 rounded-lg bg-[#0A1926] text-white transition"
+          : "px-4 py-1.5 rounded-lg text-neutral-500 hover:text-black transition";
+        navC.className = !isResumen
+          ? "px-4 py-1.5 rounded-lg bg-[#0A1926] text-white transition"
+          : "px-4 py-1.5 rounded-lg text-neutral-500 hover:text-black transition";
+
+        closeMobileMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ============================================================
+      // AUTENTICACIÓN Y EVENTOS
+      // ============================================================
+      function enterDashboard() {
+        const layer = document.getElementById("accessLayer");
+        layer.classList.add("opacity-0", "pointer-events-none");
+        setTimeout(() => layer.classList.add("hidden"), 300);
+        fetchLiveSheets(false);
+        enableAutoRefresh();
+      }
+
+      function logout() {
+        if (state.timerId) clearInterval(state.timerId);
+        sessionStorage.removeItem("clm_session");
+        window.location.reload();
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("inputUser").value.trim().toLowerCase();
+        const p = document.getElementById("inputPass").value.trim();
+        if (u === "clearboat-admin" && p === "Clearboat2026") {
+          sessionStorage.setItem("clm_session", "ok");
+          enterDashboard();
+        } else {
+          document.getElementById("loginFeedback").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("togglePassBtn").addEventListener("click", () => {
+        const input = document.getElementById("inputPass");
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        document.getElementById("togglePassBtn").textContent = showing ? "Ver" : "Ocultar";
+      });
+
+      document.querySelectorAll("[data-nav]").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchView(link.getAttribute("data-nav"));
+        });
+      });
+
+      document.getElementById("mobileMenuTrigger").addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.getElementById("mobileMenuPanel").classList.toggle("hidden");
+      });
+
+      document.getElementById("closeMobileMenuBtn").addEventListener("click", closeMobileMenu);
+      document.getElementById("logoutDesktopBtn").addEventListener("click", logout);
+      document.getElementById("logoutMobileBtn").addEventListener("click", logout);
+      document.getElementById("manualSyncBtn").addEventListener("click", () => fetchLiveSheets(true));
+      document.getElementById("modalCloseTop").addEventListener("click", closeDetailModal);
+      document.getElementById("modalCloseBottom").addEventListener("click", closeDetailModal);
+      document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      document.addEventListener("click", (e) => {
+        const modal = document.getElementById("detailModal");
+        if (e.target === modal) closeDetailModal();
+
+        const panel = document.getElementById("mobileMenuPanel");
+        const trigger = document.getElementById("mobileMenuTrigger");
+        if (!panel.classList.contains("hidden") && !panel.contains(e.target) && !trigger.contains(e.target)) {
+          closeMobileMenu();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closeMobileMenu();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        const btn = document.getElementById("scrollTopBtn");
+        if (window.scrollY > 240) {
+          btn.classList.remove("hidden");
+          btn.classList.add("flex");
+        } else {
+          btn.classList.add("hidden");
+          btn.classList.remove("flex");
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && sessionStorage.getItem("clm_session") === "ok") {
+          fetchLiveSheets(false);
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        if (sessionStorage.getItem("clm_session") === "ok") {
+          fetchLiveSheets(false);
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        if (sessionStorage.getItem("clm_session") === "ok") {
+          enterDashboard();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
